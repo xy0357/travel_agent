@@ -117,6 +117,7 @@ def test_pinned_transport_preserves_missing_host_restores_url_and_connect_retry_
 
 def test_trusted_proxy_and_xff_right_to_left_walk(monkeypatch):
     monkeypatch.setenv("AGENT_TRUSTED_PROXIES", "10.0.0.10,127.0.0.1")
+    monkeypatch.setenv("AGENT_ALLOWED_HOSTS", "proxy.example.invalid")
     assert is_trusted_proxy_client(None) is False
     assert is_trusted_proxy_client("") is False
     assert is_trusted_proxy_client("local") is True
@@ -131,15 +132,15 @@ def test_trusted_proxy_and_xff_right_to_left_walk(monkeypatch):
         "client": ("10.0.0.10", 44321),
         "scheme": "http",
         "headers": [
-            (b"host", b"example.ts.net"),
-            (b"origin", b"https://example.ts.net"),
+            (b"host", b"proxy.example.invalid"),
+            (b"origin", b"https://proxy.example.invalid"),
             (b"sec-fetch-site", b"same-origin"),
             (b"x-forwarded-for", b"1.1.1.1, 8.8.8.8, 10.0.0.10"),
             (b"x-forwarded-proto", b"http, https"),
         ],
     }
     headers = Headers(scope=scope)
-    assert _rate_limit_key(scope, headers, is_proxy_host=True, hostname="example.ts.net") == "8.8.8.8"
+    assert _rate_limit_key(scope, headers, is_proxy_host=True, hostname="proxy.example.invalid") == "8.8.8.8"
 
     async def _ok_app(_scope, _receive, send):
         await send({"type": "http.response.start", "status": 200, "headers": []})

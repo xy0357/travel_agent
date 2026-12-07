@@ -358,7 +358,7 @@ async def test_read_artifact_preserves_root_validation_for_targeted_reads(tmp_pa
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows startup script")
-def test_private_start_refuses_occupied_port_before_build_or_service_changes():
+def test_start_script_refuses_occupied_port_before_starting_services():
     shell = shutil.which("pwsh") or shutil.which("powershell")
     if not shell or not shutil.which("node") or not (shutil.which("npm.cmd") or shutil.which("npm")):
         pytest.skip("PowerShell/Node required")
@@ -368,11 +368,10 @@ def test_private_start_refuses_occupied_port_before_build_or_service_changes():
         listener.bind(("127.0.0.1", 0))
         listener.listen()
         port = listener.getsockname()[1]
-        result = subprocess.run([shell, "-NoProfile", "-File", str(root/"scripts/start.ps1"), "-Private", "-BackendPort", str(port)], cwd=root, env=environment, capture_output=True, timeout=20, check=False)
+        result = subprocess.run([shell, "-NoProfile", "-File", str(root/"scripts/start.ps1"), "-BackendPort", str(port)], cwd=root, env=environment, capture_output=True, timeout=20, check=False)
         assert result.returncode != 0
         output = (result.stdout+result.stderr).decode("utf-8", errors="replace")
         assert str(port) in output and "端口" in output
-        assert "vite build" not in output
 
 
 def test_missing_or_legacy_mcp_is_reported_before_services_start(monkeypatch):

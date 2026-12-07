@@ -88,7 +88,7 @@ async def test_direct_mention_handles_prior_run_without_destination_hint(tmp_pat
 
 @pytest.mark.asyncio
 async def test_security_forwarded_proto_rate_limit_keying_and_cors_order(monkeypatch):
-    monkeypatch.setattr(settings, "api_allowed_hosts", "custom-proxy.example")
+    monkeypatch.setattr(settings, "api_allowed_hosts", "proxy.example.invalid,custom-proxy.example")
 
     async def ok_endpoint(_request):
         return JSONResponse({"ok": True})
@@ -111,15 +111,15 @@ async def test_security_forwarded_proto_rate_limit_keying_and_cors_order(monkeyp
         ],
     )
 
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app, client=("127.0.0.1", 4321)), base_url="http://workstation.ts.net") as client:
-        # X-Forwarded-Proto=https matches https Origin on .ts.net and api_allowed_hosts
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app, client=("127.0.0.1", 4321)), base_url="http://proxy.example.invalid") as client:
+        # X-Forwarded-Proto=https matches https Origin on explicitly allowed proxy hosts
         allowed = await client.post(
             "/api/runs",
             json={"a": 1},
             headers={
-                "Origin": "https://workstation.ts.net",
+                "Origin": "https://proxy.example.invalid",
                 "X-Forwarded-Proto": "https",
-                "X-Forwarded-For": "100.64.0.10",
+                "X-Forwarded-For": "198.51.100.10",
             },
         )
         assert allowed.status_code == 200
@@ -131,7 +131,7 @@ async def test_security_forwarded_proto_rate_limit_keying_and_cors_order(monkeyp
                 "Host": "custom-proxy.example",
                 "Origin": "https://custom-proxy.example",
                 "X-Forwarded-Proto": "https",
-                "X-Forwarded-For": "100.64.0.11",
+                "X-Forwarded-For": "198.51.100.11",
             },
         )
         assert allowed_custom.status_code == 200
@@ -141,7 +141,7 @@ async def test_security_forwarded_proto_rate_limit_keying_and_cors_order(monkeyp
             "/api/runs",
             json={"a": 1},
             headers={
-                "Origin": "https://workstation.ts.net",
+                "Origin": "https://proxy.example.invalid",
                 "X-Forwarded-Proto": "javascript",
             },
         )
@@ -149,25 +149,25 @@ async def test_security_forwarded_proto_rate_limit_keying_and_cors_order(monkeyp
         assert bad_proto.json()["error"]["code"] == "ORIGIN_DENIED"
 
         # Rate limit isolates proxied users by X-Forwarded-For instead of collapsing into 127.0.0.1
-        assert (await client.post("/api/runs", json={"a": 2}, headers={"Origin": "https://workstation.ts.net", "X-Forwarded-Proto": "https", "X-Forwarded-For": "100.64.0.10"})).status_code == 200
-        limited_user_a = await client.post("/api/runs", json={"a": 3}, headers={"Origin": "https://workstation.ts.net", "X-Forwarded-Proto": "https", "X-Forwarded-For": "100.64.0.10"})
+        assert (await client.post("/api/runs", json={"a": 2}, headers={"Origin": "https://proxy.example.invalid", "X-Forwarded-Proto": "https", "X-Forwarded-For": "198.51.100.10"})).status_code == 200
+        limited_user_a = await client.post("/api/runs", json={"a": 3}, headers={"Origin": "https://proxy.example.invalid", "X-Forwarded-Proto": "https", "X-Forwarded-For": "198.51.100.10"})
         assert limited_user_a.status_code == 429
         assert limited_user_a.json()["error"]["code"] == "RATE_LIMITED"
         assert limited_user_a.headers["Retry-After"] == "60"
 
-        user_b = await client.post("/api/runs", json={"a": 1}, headers={"Origin": "https://workstation.ts.net", "X-Forwarded-Proto": "https", "X-Forwarded-For": "100.64.0.99"})
+        user_b = await client.post("/api/runs", json={"a": 1}, headers={"Origin": "https://proxy.example.invalid", "X-Forwarded-Proto": "https", "X-Forwarded-For": "198.51.100.99"})
         assert user_b.status_code == 200
 
         # Expensive GET endpoints are rate limited, plain /api/fx/rates is not
         for _ in range(2):
-            assert (await client.get("/api/maps/config", headers={"X-Forwarded-For": "100.64.0.50"})).status_code == 200
-        assert (await client.get("/api/maps/config", headers={"X-Forwarded-For": "100.64.0.50"})).status_code == 429
+            assert (await client.get("/api/maps/config", headers={"X-Forwarded-For": "198.51.100.50"})).status_code == 200
+        assert (await client.get("/api/maps/config", headers={"X-Forwarded-For": "198.51.100.50"})).status_code == 429
 
         for _ in range(2):
-            assert (await client.get("/api/fx/rates?refresh=1", headers={"X-Forwarded-For": "100.64.0.51"})).status_code == 200
-        assert (await client.get("/api/fx/rates?refresh=1", headers={"X-Forwarded-For": "100.64.0.51"})).status_code == 429
+            assert (await client.get("/api/fx/rates?refresh=1", headers={"X-Forwarded-For": "198.51.100.51"})).status_code == 200
+        assert (await client.get("/api/fx/rates?refresh=1", headers={"X-Forwarded-For": "198.51.100.51"})).status_code == 429
         for _ in range(4):
-            assert (await client.get("/api/fx/rates", headers={"X-Forwarded-For": "100.64.0.51"})).status_code == 200
+            assert (await client.get("/api/fx/rates", headers={"X-Forwarded-For": "198.51.100.51"})).status_code == 200
 
     # CORSMiddleware wraps APISecurityMiddleware so error responses include CORS headers
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://localhost:8000") as client:
@@ -926,6 +926,8 @@ async def test_coalesced_weather_writes_all_request_ids_and_survives_first_disco
 
 @pytest.mark.asyncio
 async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypatch):
+    monkeypatch.setattr(settings, "api_allowed_hosts", "proxy.example.invalid")
+
     async def ok_endpoint(_request):
         return JSONResponse({"ok": True})
 
@@ -941,15 +943,15 @@ async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypa
         ],
     )
 
-    # 1) Non-loopback client on .ts.net cannot spoof X-Forwarded-Proto or rotate rate-limit headers
+    # 1) Non-loopback client on configured proxy host cannot spoof X-Forwarded-Proto or rotate rate-limit headers
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app, client=("203.0.113.5", 4321)),
-        base_url="http://workstation.ts.net",
+        base_url="http://proxy.example.invalid",
     ) as client:
         spoofed_proto = await client.post(
             "/api/runs",
             json={"a": 1},
-            headers={"Origin": "https://workstation.ts.net", "X-Forwarded-Proto": "https"},
+            headers={"Origin": "https://proxy.example.invalid", "X-Forwarded-Proto": "https"},
         )
         assert spoofed_proto.status_code == 403
         assert spoofed_proto.json()["error"]["code"] == "ORIGIN_DENIED"
@@ -961,7 +963,6 @@ async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypa
                 headers={
                     "X-Forwarded-For": f"10.0.0.{idx + 1}",
                     "X-Real-IP": f"10.0.1.{idx + 1}",
-                    "Tailscale-User-Login": f"user{idx}@example.com",
                     "X-Forwarded-User": f"fwd-{idx}",
                     "Authorization": f"Bearer fake-{idx}",  # public-scan: synthetic-fixture
                     "Cookie": f"journey_token=tok-{idx}",  # public-scan: synthetic-fixture
@@ -973,7 +974,6 @@ async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypa
             json={"a": 99},
             headers={
                 "X-Forwarded-For": "10.0.0.99",
-                "Tailscale-User-Login": "user99@example.com",
                 "Authorization": "Bearer fake-99",  # public-scan: synthetic-fixture
             },
         )
@@ -999,14 +999,14 @@ async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypa
     )
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=proxy_app, client=("127.0.0.1", 4321)),
-        base_url="http://workstation.ts.net",
+        base_url="http://proxy.example.invalid",
     ) as attacker:
         for idx in range(1030):
             resp = await attacker.post(
                 "/api/runs",
                 json={"a": 1},
                 headers={
-                    "X-Forwarded-For": "100.64.0.77",
+                    "X-Forwarded-For": "198.51.100.77",
                     "Authorization": f"Bearer rot-{idx}",  # public-scan: synthetic-fixture
                     "Cookie": f"journey_token=rot-{idx}",  # public-scan: synthetic-fixture
                 },
@@ -1015,27 +1015,30 @@ async def test_security_spoofed_headers_non_loopback_and_expensive_gets(monkeypa
         other_user = await attacker.post(
             "/api/runs",
             json={"a": 1},
-            headers={"X-Forwarded-For": "100.64.0.88"},
+            headers={"X-Forwarded-For": "198.51.100.88"},
         )
         assert other_user.status_code == 200
 
     # 4) Expensive GET endpoints (/api/maps/preview, /api/capabilities, /api/runs/{id}/rednote-images/{idx})
-    monkeypatch.setattr(settings, "api_allowed_hosts", "")
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app, client=("127.0.0.1", 4321)),
-        base_url="http://workstation.ts.net",
+        base_url="http://proxy.example.invalid",
     ) as client:
         for idx, path in enumerate((
             "/api/maps/preview?lng=120.15&lat=30.25",
             "/api/capabilities",
             "/api/runs/run-1/rednote-images/0",
         )):
-            ip_header = {"X-Forwarded-For": f"100.64.1.{idx + 10}"}
+            ip_header = {"X-Forwarded-For": f"198.51.101.{idx + 10}"}
             assert (await client.get(path, headers=ip_header)).status_code == 200
             assert (await client.get(path, headers=ip_header)).status_code == 200
             limited = await client.get(path, headers=ip_header)
             assert limited.status_code == 429
             assert limited.headers["Retry-After"] == "60"
+
+        rejected_ts = await client.get("/api/capabilities", headers={"Host": "workstation.ts.net"})
+        assert rejected_ts.status_code == 400
+        assert rejected_ts.json()["error"]["code"] == "HOST_DENIED"
 
 
 @pytest.mark.asyncio
@@ -1353,8 +1356,11 @@ async def test_phase2_insights_and_booking_ics_routes(tmp_path: Path, sample_iti
 
 
 @pytest.mark.asyncio
-async def test_api_allows_custom_local_loopback_frontend_ports_but_blocks_untrusted_origins(tmp_path: Path):
+async def test_api_allows_custom_local_loopback_frontend_ports_but_blocks_untrusted_origins(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
     """Explicit LOCAL_ORIGINS (5173/5174) are allowed on loopback; arbitrary ports and untrusted origins are rejected."""
+    monkeypatch.setattr(settings, "api_allowed_hosts", "proxy.example.invalid")
     app = create_app(trace_dir=tmp_path / "runs", memory_factory=lambda: None)
     try:
         async with httpx.AsyncClient(
@@ -1426,9 +1432,9 @@ async def test_api_allows_custom_local_loopback_frontend_ports_but_blocks_untrus
 
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, client=("127.0.0.1", 50000)),
-            base_url="http://workstation.ts.net",
-        ) as ts_client:
-            rejected_on_proxy = await ts_client.post(
+            base_url="http://proxy.example.invalid",
+        ) as proxy_client:
+            rejected_on_proxy = await proxy_client.post(
                 "/api/runs",
                 json={"query": "杭州两日游"},
                 headers={"Origin": "http://127.0.0.1:5190"},
@@ -1441,7 +1447,7 @@ async def test_api_allows_custom_local_loopback_frontend_ports_but_blocks_untrus
                 ("POST", "/api/settings/test-llm"),
                 ("GET", "/api/maps/config"),
             ):
-                rejected_sensitive = await ts_client.request(
+                rejected_sensitive = await proxy_client.request(
                     method,
                     path,
                     json={} if method == "POST" else None,
@@ -1543,7 +1549,7 @@ async def test_public_mode_hardening_and_local_origin_gate(tmp_path: Path, monke
 
     assert _is_allowed_local_origin(
         "http://localhost:5173",
-        request_host="workstation.ts.net",
+        request_host="proxy.example.invalid",
         scheme="http",
         auth_mode="public",
     ) is False

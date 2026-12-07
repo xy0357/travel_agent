@@ -139,20 +139,25 @@ def test_public_projection_preserves_url_authority(url, expected):
 
 
 @pytest.mark.asyncio
-async def test_private_api_blocks_foreign_origin_and_cross_site_requests():
+async def test_private_api_blocks_foreign_origin_and_cross_site_requests(monkeypatch):
+    monkeypatch.setenv("AGENT_ALLOWED_HOSTS", "travel.example.invalid")
+
     async def echo(request):
         return JSONResponse(await request.json())
 
     app = Starlette(routes=[Route("/api/runs", echo, methods=["POST"])], middleware=[Middleware(APISecurityMiddleware)])
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://workstation.ts.net") as client:
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://travel.example.invalid") as client:
         for headers in ({"Origin": "https://attacker.example"}, {"Sec-Fetch-Site": "cross-site"}, {"Origin": "null"}):
             response = await client.post("/api/runs", json={}, headers=headers)
             assert response.status_code == 403
-        for origin in ("http://workstation.ts.net", "http://localhost:5173"):
+        for origin in ("http://travel.example.invalid", "http://localhost:5173"):
             response = await client.post("/api/runs", json={"query": "杭州"}, headers={"Origin": origin})
             assert response.json() == {"query": "杭州"}
             assert response.headers["X-Content-Type-Options"] == "nosniff"
             assert response.headers["Cache-Control"] == "no-store"
+        rejected_ts = await client.post("/api/runs", json={}, headers={"Host": "workstation.ts.net"})
+        assert rejected_ts.status_code == 400
+        assert rejected_ts.json()["error"]["code"] == "HOST_DENIED"
 
 
 @pytest.mark.asyncio

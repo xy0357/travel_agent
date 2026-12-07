@@ -115,10 +115,6 @@ def _rate_limit_key(
         value = headers.get(configured_header, "").strip()
         if value:
             return f"{bucket_ip}|{configured_header}:{value}"
-    elif hostname.endswith(".ts.net") and forwarded_ip is not None:
-        value = headers.get("tailscale-user-login", "").strip()
-        if value:
-            return f"{bucket_ip}|tailscale-user-login:{value}"
     return bucket_ip
 
 
@@ -240,7 +236,7 @@ class APISecurityMiddleware:
             allowed = {"localhost", "127.0.0.1", "::1", "test", "testserver"}
             allowed.update(extra_allowed)
             trusted = hostname and not (target.username or target.password or target.path or target.query or target.fragment)
-            trusted = trusted and (hostname in allowed or hostname.endswith(".ts.net"))
+            trusted = trusted and (hostname in allowed)
         except ValueError:
             hostname = ""
             trusted = False
@@ -248,7 +244,7 @@ class APISecurityMiddleware:
             return await reject(400, "HOST_DENIED", "请使用本机地址或已配置的私网地址访问旅程。")
 
         client_host = _scope_client_host(scope)
-        is_proxy_host = hostname.endswith(".ts.net") or hostname in extra_allowed
+        is_proxy_host = hostname in extra_allowed
         trusted_proxy = is_proxy_host and is_trusted_proxy_client(client_host)
         key = _rate_limit_key(scope, headers, is_proxy_host=is_proxy_host, hostname=hostname)
         path = str(scope.get("path") or "")

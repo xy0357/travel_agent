@@ -1063,7 +1063,7 @@ async def test_re_audit_security_router_borrow_and_ssrf_regressions(tmp_path, mo
         from agent.web.security import _is_allowed_local_origin
 
         assert _is_allowed_local_origin(
-            "http://localhost:5173", request_host="workstation.ts.net", scheme="https", auth_mode="private"
+            "http://localhost:5173", request_host="proxy.example.invalid", scheme="https", auth_mode="private"
         ) is False
         sec_app = web_app.create_app(
             trace_dir=tmp_path / "sec_runs",
