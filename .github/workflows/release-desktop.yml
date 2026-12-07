@@ -66,8 +66,14 @@ jobs:
           $tag = [string]$env:TAG_NAME
           if ($tag -notmatch '^v[0-9A-Za-z._-]+$') { throw "Invalid release tag: $tag" }
           $exists = $false
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -eq 0) { $exists = $true }
+          $prevEap = $ErrorActionPreference
+          $ErrorActionPreference = "Continue"
+          try {
+            gh release view $tag *> $null
+            $exists = ($LASTEXITCODE -eq 0)
+          } finally {
+            $ErrorActionPreference = $prevEap
+          }
           if ($exists) {
             gh release upload $tag "dist/TravelAgent-win64-portable.zip" "dist/SHA256SUMS.txt" --clobber
           } else {

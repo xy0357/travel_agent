@@ -35,8 +35,28 @@ if (-not (Test-Path $venvPython)) {
 
 & $venvPython -m pip install --require-hashes -r (Join-Path $root "requirements.lock")
 if ($LASTEXITCODE -ne 0) { throw "安装 requirements.lock 失败。" }
-& $venvPython -m pip install -c (Join-Path $root "requirements.lock") -r (Join-Path $root "requirements-desktop.txt")
-if ($LASTEXITCODE -ne 0) { throw "安装 requirements-desktop.txt 失败。" }
+$desktopConstraints = Join-Path $desktopVenv "requirements-constraints.txt"
+$stripHashes = @'
+from pathlib import Path
+import sys
+
+src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+lines = []
+for raw in src.read_text(encoding="utf-8").splitlines():
+    stripped = raw.strip()
+    if not stripped or stripped.startswith("#") or stripped.startswith("--hash="):
+        continue
+    lines.append(stripped.rstrip("\\").strip())
+dst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+'@
+try {
+  $stripHashes | & $venvPython - (Join-Path $root "requirements.lock") $desktopConstraints
+  if ($LASTEXITCODE -ne 0) { throw "生成桌面依赖版本约束文件失败。" }
+  & $venvPython -m pip install -c $desktopConstraints -r (Join-Path $root "requirements-desktop.txt")
+  if ($LASTEXITCODE -ne 0) { throw "安装 requirements-desktop.txt 失败。" }
+} finally {
+  Remove-Item -LiteralPath $desktopConstraints -Force -ErrorAction SilentlyContinue
+}
 
 & $venvPython -m PyInstaller --noconfirm --clean (Join-Path $root "desktop/travel_agent.spec")
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller 打包失败。" }
@@ -138,8 +158,12 @@ $hadDataRoot = Test-Path Env:TRAVEL_AGENT_DATA_ROOT
 $prevDataRoot = $env:TRAVEL_AGENT_DATA_ROOT
 try {
   $env:TRAVEL_AGENT_DATA_ROOT = $startupTempRoot
-  & "$bundleDir\TravelAgent.exe" --check-startup
-  if ($LASTEXITCODE -ne 0) { throw "桌面启动自检失败（TravelAgent.exe --check-startup 退出码 $LASTEXITCODE）。" }
+  $startupProc = Start-Process -FilePath "$bundleDir\TravelAgent.exe" -ArgumentList "--check-startup" -Wait -PassThru
+  if ($startupProc.ExitCode -ne 0) {
+    $startupLog = Join-Path $startupTempRoot "data/desktop.log"
+    if (Test-Path -LiteralPath $startupLog) { Get-Content -LiteralPath $startupLog -Tail 80 }
+    throw "桌面启动自检失败（TravelAgent.exe --check-startup 退出码 $($startupProc.ExitCode)）。"
+  }
 } finally {
   if ($hadDataRoot) {
     $env:TRAVEL_AGENT_DATA_ROOT = $prevDataRoot
