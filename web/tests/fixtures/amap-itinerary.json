@@ -1,0 +1,1592 @@
+{
+  "answer": "行程已生成：西安 · 3天 · 2人 · 日期未定。交通已核验 4/8 段。地图已定位 7 个行程点。天气尚未核验。参考预算 ¥3000.0（估算）。打开「行程详情」查看地图、每日安排、交通、费用和来源。",
+  "request_summary": {
+    "origin": "深圳市",
+    "destination": "西安",
+    "start_date": null,
+    "end_date": null,
+    "travelers": 2,
+    "budget_cny": null,
+    "preferences": [
+      "山水风景",
+      "慢节奏",
+      "历史文化",
+      "当地美食"
+    ],
+    "room_count": null
+  },
+  "transport": [
+    {
+      "leg_id": null,
+      "from_place_id": null,
+      "to_place_id": null,
+      "mode": "高铁",
+      "from_name": "深圳北",
+      "to_name": "西安北",
+      "duration_min": null,
+      "distance_km": null,
+      "fare_cny": null,
+      "summary": "未核验，需补充出发日期后查询12306获取车次、时刻与票价。",
+      "route_geometry": null,
+      "coordinate_system": "GCJ-02",
+      "day_index": null,
+      "departure_window": "待补充",
+      "route_steps": [
+        {
+          "time_window": "待补充",
+          "mode": "高铁",
+          "from_name": "深圳北",
+          "to_name": "西安北",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "出发日期未定，无法查询具体车次与票价。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": "待补充",
+          "mode": "飞机",
+          "from_name": "深圳宝安",
+          "to_name": "西安咸阳",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "航班信息未核验。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "inference",
+        "tool": "",
+        "retrieved_at": null,
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "leg_id": "leg_92a8893d57a23def4125",
+      "from_place_id": "place-59b6ab279f62",
+      "to_place_id": "place-71ee456a43ca",
+      "mode": "transit",
+      "from_name": "西安城墙",
+      "to_name": "大雁塔",
+      "duration_min": 62,
+      "distance_km": 8.81,
+      "fare_cny": 3.0,
+      "summary": "第2天景点接驳；费用为单人单程查询结果。",
+      "route_geometry": "108.948181,34.275955;108.947746,34.275955;108.947632,34.275940;108.947632,34.275936;108.947624,34.276424;108.947235,34.276409;108.947227,34.276405;108.947227,34.275940;108.947220,34.275936;108.947220,34.275738;108.947220,34.275211;108.947136,34.275131;108.947128,34.275036;108.947075,34.274879;108.947037,34.274361;108.947037,34.274158;108.947098,34.274090;108.947113,34.273628;108.947029,34.273430;108.947021,34.272968;108.947021,34.272556;108.947144,34.272362;108.947121,34.271729;108.947105,34.271107;108.946976,34.270916;108.946976,34.270630;108.946968,34.270626;108.946800,34.270653;108.946793,34.270653;108.946793,34.270279;108.947159,34.270279;108.947159,34.270161;108.947159,34.269932;108.947165,34.269927;108.948165,34.269931;108.962062,34.270016;108.962896,34.270019;108.962898,34.270016;108.962975,34.270016;108.962975,34.269558;108.962977,34.269554;108.962975,34.269163;108.963077,34.262158;108.963077,34.261626;108.963072,34.260053;108.963074,34.259376;108.963073,34.258640;108.963344,34.250770;108.963344,34.249798;108.963344,34.248807;108.963589,34.242069;108.963588,34.241168;108.963592,34.240340;108.963741,34.233577;108.963744,34.233062;108.963741,34.232554;108.963996,34.224071;108.963999,34.223416;108.963997,34.223415;108.963997,34.222805;108.963478,34.222805;108.963478,34.222427;108.962845,34.222424;108.962837,34.222416;108.962837,34.222290;108.962830,34.222286;108.963135,34.222298;108.963142,34.222298;108.963150,34.222054;108.963158,34.221794;108.963158,34.221546;108.963173,34.221279;108.963181,34.221027;108.963181,34.220795;108.963188,34.220665;108.963196,34.220539;108.963196,34.220291;108.963196,34.220009;108.963196,34.219856;108.963188,34.219791;108.963188,34.219685;108.963181,34.219505;108.963196,34.218433;108.963196,34.218300;108.963196,34.218208;108.963196,34.217484;108.963181,34.216408;108.963181,34.216400;108.963501,34.216393;108.963905,34.216385;108.964020,34.216381;108.964165,34.216377;108.964165,34.216370;108.964165,34.216541;108.964165,34.216671;108.964516,34.216675;108.964691,34.216675;108.964691,34.216919;108.964691,34.217266;108.964523,34.217274;108.964516,34.217274;108.964516,34.217426;108.964500,34.218014;108.964508,34.218216",
+      "coordinate_system": "GCJ-02",
+      "day_index": 1,
+      "departure_window": "第2天，游览西安城墙后",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "北大街",
+          "to_name": "五路口",
+          "route_name": "地铁1号线(咸阳西站--纺织城)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐地铁1号线(咸阳西站--纺织城)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T08:58:50.248749+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_029505c17232"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "五路口",
+          "to_name": "大雁塔",
+          "route_name": "地铁4号线(西安北站--航天新城)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐地铁4号线(西安北站--航天新城)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T08:58:50.248749+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_029505c17232"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "taxi",
+          "from_name": "西安城墙",
+          "to_name": "大雁塔",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "携带行李或线路停运时，可重新查询驾车或打车方案；费用与耗时未核验。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_route",
+        "retrieved_at": "2026-10-14T08:58:50.248749+00:00",
+        "confidence": 0.7,
+        "note": "查询返回 3726 秒、8806 米",
+        "evidence_id": "map_029505c17232"
+      }
+    },
+    {
+      "leg_id": null,
+      "from_place_id": null,
+      "to_place_id": null,
+      "mode": "待核验",
+      "from_name": "大雁塔",
+      "to_name": "陕西历史博物馆",
+      "duration_min": null,
+      "distance_km": null,
+      "fare_cny": null,
+      "summary": "此段路线尚未查询，交通方式、耗时、距离与费用均待确认。",
+      "route_geometry": null,
+      "coordinate_system": "GCJ-02",
+      "day_index": 1,
+      "departure_window": "按当天行程安排确定",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "出发前使用地图服务查询本段路线、交通方式和耗时；当前没有已核验数据。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "路线未查询，暂不能提供有依据的备选方式；请按当天交通情况确认。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "inference",
+        "tool": null,
+        "retrieved_at": null,
+        "confidence": 0.2,
+        "note": "系统识别的待查询路段，不是路线查询结果",
+        "evidence_id": null
+      }
+    },
+    {
+      "leg_id": null,
+      "from_place_id": null,
+      "to_place_id": null,
+      "mode": "待核验",
+      "from_name": "大雁塔",
+      "to_name": "陕西历史博物馆",
+      "duration_min": null,
+      "distance_km": null,
+      "fare_cny": null,
+      "summary": "此段路线尚未查询，交通方式、耗时、距离与费用均待确认。",
+      "route_geometry": null,
+      "coordinate_system": "GCJ-02",
+      "day_index": 1,
+      "departure_window": "按当天行程安排确定",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "出发前使用地图服务查询本段路线、交通方式和耗时；当前没有已核验数据。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "路线未查询，暂不能提供有依据的备选方式；请按当天交通情况确认。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "inference",
+        "tool": null,
+        "retrieved_at": null,
+        "confidence": 0.2,
+        "note": "系统识别的待查询路段，不是路线查询结果",
+        "evidence_id": null
+      }
+    },
+    {
+      "leg_id": null,
+      "from_place_id": null,
+      "to_place_id": null,
+      "mode": "待核验",
+      "from_name": "钟楼",
+      "to_name": "回民街",
+      "duration_min": null,
+      "distance_km": null,
+      "fare_cny": null,
+      "summary": "此段路线尚未查询，交通方式、耗时、距离与费用均待确认。",
+      "route_geometry": null,
+      "coordinate_system": "GCJ-02",
+      "day_index": 2,
+      "departure_window": "按当天行程安排确定",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "出发前使用地图服务查询本段路线、交通方式和耗时；当前没有已核验数据。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "待核验",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "路线未查询，暂不能提供有依据的备选方式；请按当天交通情况确认。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.2,
+            "note": "系统识别的待查询路段，不是路线查询结果",
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "inference",
+        "tool": null,
+        "retrieved_at": null,
+        "confidence": 0.2,
+        "note": "系统识别的待查询路段，不是路线查询结果",
+        "evidence_id": null
+      }
+    },
+    {
+      "leg_id": "leg_b6aa082f1d3a0772c246",
+      "from_place_id": "place-cdf4a98c80ba",
+      "to_place_id": "place-8b3f28548a74",
+      "mode": "transit",
+      "from_name": "西安北站",
+      "to_name": "秦始皇兵马俑博物馆",
+      "duration_min": 153,
+      "distance_km": 53.54,
+      "fare_cny": 11.0,
+      "summary": "第1天景点接驳；费用为单人单程查询结果。",
+      "route_geometry": "108.938896,34.376331;108.939232,34.376038;108.939232,34.376034;108.938858,34.375935;108.938782,34.375504;108.938821,34.375403;108.939182,34.374406;108.940224,34.371730;108.944599,34.363296;108.944806,34.362887;108.945214,34.362016;108.945625,34.361116;108.945780,34.360751;108.946259,34.359664;108.946966,34.358069;108.947353,34.356993;108.947490,34.356482;108.947751,34.355183;108.947861,34.354218;108.947871,34.353793;108.947808,34.352990;108.947588,34.351899;108.947555,34.351719;108.947314,34.349616;108.947371,34.346715;108.947329,34.341826;108.947329,34.340983;108.947314,34.339369;108.947288,34.330561;108.947288,34.329789;108.947286,34.328833;108.947348,34.318881;108.947348,34.318800;108.947348,34.316784;108.947262,34.306091;108.947265,34.305087;108.947264,34.304448;108.947238,34.292180;108.947233,34.281691;108.947231,34.281185;108.947221,34.279675;108.947159,34.269928;108.947165,34.269927;108.962062,34.270016;108.963742,34.270015;108.972121,34.270086;108.972351,34.270082;108.972818,34.270054;108.975306,34.269887;108.975780,34.269851;108.983045,34.269483;108.984468,34.269485;108.993825,34.269492;108.994608,34.269495;108.996748,34.269498;109.013057,34.269596;109.013161,34.269596;109.017304,34.269587;109.021577,34.270600;109.025034,34.271548;109.027664,34.271794;109.031376,34.272199;109.044430,34.273980;109.045348,34.274109;109.050702,34.275185;109.052644,34.275400;109.052904,34.275425;109.053490,34.275452;109.055237,34.275486;109.056131,34.275484;109.057310,34.275491;109.057862,34.275535;109.058377,34.275655;109.058602,34.275736;109.068146,34.279334;109.068563,34.279419;109.068749,34.279445;109.069051,34.279463;109.069748,34.279461;109.069954,34.279461;109.069954,34.279285;109.069957,34.279031;109.070660,34.279030;109.070885,34.278984;109.071312,34.278783;109.071955,34.278587;109.072991,34.278571;109.076124,34.278159;109.078725,34.277738;109.080066,34.277525;109.083521,34.277268;109.092250,34.276681;109.094755,34.276154;109.094983,34.276065;109.097953,34.275013;109.102652,34.273780;109.104734,34.272920;109.105420,34.272841;109.106102,34.272996;109.106507,34.273180;109.115030,34.280716;109.116479,34.282096;109.117469,34.285241;109.117724,34.287481;109.117706,34.296745;109.117705,34.316771;109.117706,34.317279;109.117729,34.317750;109.118753,34.323906;109.119525,34.325164;109.131440,34.333365;109.133040,34.334442;109.148947,34.343968;109.149566,34.344329;109.157499,34.348842;109.165701,34.353945;109.165900,34.354054;109.166221,34.354302;109.167103,34.355136;109.177356,34.364544;109.178303,34.365276;109.181673,34.367772;109.182789,34.369029;109.183363,34.369456;109.186185,34.369850;109.187525,34.370013;109.187841,34.370063;109.190054,34.370491;109.195731,34.371696;109.197096,34.371860;109.197753,34.371822;109.198392,34.371713;109.199433,34.371304;109.199761,34.371177;109.200068,34.370989;109.201547,34.370062;109.204358,34.368387;109.206448,34.367156;109.207089,34.366890;109.207510,34.366803;109.207781,34.366775;109.212554,34.366502;109.213432,34.366455;109.213669,34.366440;109.213943,34.366245;109.213959,34.366364;109.214157,34.366360;109.214424,34.366337;109.214680,34.366312;109.215136,34.366291;109.215533,34.366264;109.215810,34.366247;109.216954,34.366173;109.218794,34.366049;109.220457,34.365974;109.221100,34.365969;109.221251,34.365969;109.221943,34.366006;109.223520,34.366178;109.224336,34.366258;109.224936,34.366291;109.225510,34.366301;109.226074,34.366275;109.226862,34.366242;109.227403,34.366216;109.228740,34.366151;109.230397,34.366071;109.231610,34.366011;109.231905,34.366001;109.233771,34.366017;109.234448,34.366081;109.235676,34.366264;109.237393,34.366671;109.237940,34.366832;109.239699,34.367315;109.240130,34.367422;109.241507,34.367707;109.242419,34.367836;109.244372,34.367970;109.244919,34.367975;109.245906,34.367953;109.247220,34.367959;109.247852,34.367982;109.248046,34.367991;109.251930,34.368206;109.254340,34.368338;109.255149,34.368388;109.255766,34.368426;109.259633,34.368640;109.262911,34.368962;109.264467,34.369193;109.266146,34.369501;109.267106,34.369702;109.267508,34.369793;109.267197,34.371328;109.266731,34.373629;109.266693,34.374385;109.266661,34.374493;109.266462,34.374573;109.265851,34.374546;109.265089,34.374718;109.264896,34.374831;109.264826,34.375024;109.264805,34.376220;109.264730,34.378656;109.264622,34.380656;109.264655,34.382201;109.264692,34.382352;109.264751,34.384143;109.264907,34.384267;109.265003,34.384293;109.266929,34.384278;109.267186,34.384948;109.267219,34.386343;109.267235,34.386606;109.268517,34.386826;109.268662,34.386826;109.270019,34.387035;109.271070,34.387206;109.272963,34.387481;109.272957,34.387508;109.273453,34.387329;109.273560,34.387093;109.273811,34.386322;109.273872,34.385799;109.273956,34.384167;109.274109,34.383892;109.274261,34.383751;109.274445,34.383732;109.275414,34.383720;109.275543,34.383720;109.276466,34.383339;109.276474,34.383148;109.276474,34.382870;109.276482,34.382656;109.276489,34.382366;109.277069,34.382351;109.277824,34.382347;109.278931,34.382298;109.279816,34.382278;109.279839,34.382771;109.280373,34.382755;109.280708,34.382751;109.280701,34.383083;109.280670,34.383171;109.280624,34.383640;109.281593,34.383682;109.281586,34.383682;109.282158,34.383904;109.282280,34.384312;109.282379,34.384563;109.282455,34.385155;109.282379,34.385277;109.282295,34.385567;109.282158,34.385944;109.282074,34.386238",
+      "coordinate_system": "GCJ-02",
+      "day_index": 0,
+      "departure_window": "第1天，游览西安北站后",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "西安北站",
+          "to_name": "北大街",
+          "route_name": "地铁2号线(草滩--常宁宫)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐地铁2号线(草滩--常宁宫)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T09:26:31.117158+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_bf0fba611095"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "北大街",
+          "to_name": "纺织城",
+          "route_name": "地铁1号线(咸阳西站--纺织城)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐地铁1号线(咸阳西站--纺织城)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T09:26:31.117158+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_bf0fba611095"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "纺织城",
+          "to_name": "华清池",
+          "route_name": "地铁9号线(纺织城--秦陵西)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐地铁9号线(纺织城--秦陵西)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T09:26:31.117158+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_bf0fba611095"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "transit",
+          "from_name": "华清池",
+          "to_name": "下和村西",
+          "route_name": "临潼602路(凤凰池南桥--兵马俑二车场)",
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "乘坐临潼602路(凤凰池南桥--兵马俑二车场)；具体运营状态请出行前复查。",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-14T09:26:31.117158+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_bf0fba611095"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "taxi",
+          "from_name": "西安北站",
+          "to_name": "秦始皇兵马俑博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "携带行李或线路停运时，可重新查询驾车或打车方案；费用与耗时未核验。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_route",
+        "retrieved_at": "2026-10-14T09:26:31.117158+00:00",
+        "confidence": 0.7,
+        "note": "查询返回 9184 秒、53541 米",
+        "evidence_id": "map_bf0fba611095"
+      }
+    },
+    {
+      "leg_id": "leg_278bbcf1eaa800375611",
+      "from_place_id": "place-71ee456a43ca",
+      "to_place_id": "place-9048d5378db6",
+      "mode": "walking",
+      "from_name": "大雁塔",
+      "to_name": "陕西历史博物馆",
+      "duration_min": 25,
+      "distance_km": 1.89,
+      "fare_cny": null,
+      "summary": "第2天景点接驳；费用待确认。",
+      "route_geometry": "108.964505,34.218216;108.964501,34.218016;108.964510,34.217431;108.964518,34.217279;108.964518,34.217274;108.964692,34.217270;108.964692,34.217266;108.964687,34.216923;108.964687,34.216680;108.964687,34.216675;108.964518,34.216675;108.964171,34.216675;108.964167,34.216671;108.964167,34.216545;108.964167,34.216376;108.964167,34.216372;108.964028,34.216376;108.963911,34.216380;108.963503,34.216389;108.963181,34.216402;108.963177,34.216402;108.963199,34.217478;108.962669,34.217478;108.962405,34.217478;108.961897,34.217478;108.961502,34.217478;108.961089,34.217478;108.961085,34.217478;108.960929,34.217478;108.960924,34.217474;108.960924,34.217509;108.960924,34.217648;108.960924,34.217743;108.960898,34.218064;108.960885,34.218203;108.960885,34.218281;108.960877,34.218685;108.960868,34.218945;108.960864,34.219206;108.960864,34.219640;108.960868,34.219844;108.960864,34.220226;108.960859,34.220603;108.960859,34.220842;108.960859,34.220885;108.960855,34.221037;108.960851,34.221272;108.960842,34.221332;108.960842,34.221519;108.960799,34.221610;108.960781,34.222109;108.960781,34.222183;108.960781,34.222348;108.960781,34.222569;108.960781,34.222708;108.960781,34.222726;108.960760,34.222734;108.960651,34.222734;108.959787,34.222739;108.959714,34.222773;108.959705,34.222773;108.959705,34.222873;108.959701,34.222873;108.959128,34.222873;108.958368,34.222878;108.956836,34.222899;108.956658,34.222899;108.956606,34.222899;108.956480,34.222899;108.956319,34.222947;108.955508,34.222951;108.955503,34.222951;108.955499,34.223125;108.955495,34.223390;108.955490,34.223390;108.955352,34.223390;108.955347,34.223390;108.955343,34.223615;108.955326,34.224167",
+      "coordinate_system": "GCJ-02",
+      "day_index": 1,
+      "departure_window": "第2天，游览大雁塔后",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向南步行102米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 82 秒、102 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向东步行16米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 13 秒、16 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向南步行65米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 52 秒、65 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行47米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 38 秒、47 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向南步行32米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 26 秒、32 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行88米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 70 秒、88 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向北步行119米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 95 秒、119 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行194米直行",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 155 秒、194 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行14米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 11 秒、14 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "沿慈恩西路向北步行440米向左前方行走",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 352 秒、440 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西北步行233米向右前方行走",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 186 秒、233 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "步行10米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 8 秒、10 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "沿小寨东路向西步行385米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 308 秒、385 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向北步行47米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 38 秒、47 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行13米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 10 秒、13 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向北步行86米到达目的地",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 69 秒、86 米",
+            "evidence_id": "map_c367175a69ea"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "taxi",
+          "from_name": "大雁塔",
+          "to_name": "陕西历史博物馆",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "携带行李或线路停运时，可重新查询驾车或打车方案；费用与耗时未核验。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_route",
+        "retrieved_at": "2026-10-14T09:26:29.479073+00:00",
+        "confidence": 0.7,
+        "note": "查询返回 1513 秒、1891 米",
+        "evidence_id": "map_c367175a69ea"
+      }
+    },
+    {
+      "leg_id": "leg_d2471fdca4f6c3106775",
+      "from_place_id": "place-773a7bca2768",
+      "to_place_id": "place-b7f80db2721f",
+      "mode": "walking",
+      "from_name": "钟楼",
+      "to_name": "回民街",
+      "duration_min": 24,
+      "distance_km": 1.81,
+      "fare_cny": null,
+      "summary": "第3天景点接驳；费用待确认。",
+      "route_geometry": "108.947839,34.260043;108.947665,34.260200;108.947530,34.260312;108.947526,34.260312;108.947405,34.260217;108.947526,34.260109;108.947444,34.260035;108.947183,34.260052;108.947018,34.260056;108.946736,34.260056;108.946736,34.260239;108.946398,34.260243;108.946389,34.260204;108.946385,34.260200;108.945972,34.260195;108.945864,34.260191;108.944019,34.260226;108.944015,34.260226;108.944010,34.260295;108.943963,34.260391;108.943958,34.260391;108.943902,34.260434;108.943837,34.260447;108.943555,34.260477;108.943550,34.260477;108.943555,34.260534;108.943316,34.260538;108.943234,34.260551;108.942817,34.260734;108.942635,34.260812;108.942595,34.260851;108.942561,34.260916;108.942552,34.260985;108.942556,34.261094;108.942556,34.262049;108.942543,34.263168;108.942539,34.263168;108.942270,34.263168;108.941641,34.263155;108.940430,34.263164;108.940339,34.263164;108.938963,34.263173;108.938242,34.263207;108.937378,34.263212;108.937218,34.263212;108.936302,34.263173;108.935213,34.263099;108.935208,34.263095;108.935200,34.263550;108.935191,34.263872;108.935187,34.264045;108.935161,34.264809;108.935156,34.264809;108.935755,34.264809;108.936376,34.264809",
+      "coordinate_system": "GCJ-02",
+      "day_index": 2,
+      "departure_window": "第3天，游览钟楼后",
+      "route_steps": [
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西北步行41米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 33 秒、41 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行164米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 131 秒、164 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行217米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 174 秒、217 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向北步行19米向左前方行走",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 15 秒、19 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向西步行39米向右前方行走",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 31 秒、39 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向北步行360米左转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 288 秒、360 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "沿西羊市向西步行672米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 538 秒、672 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "沿西仓南巷向北步行187米右转",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 150 秒、187 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        },
+        {
+          "time_window": null,
+          "mode": "walking",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "向东步行112米到达目的地",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": "查询返回 90 秒、112 米",
+            "evidence_id": "map_f5cf584cc72a"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "time_window": null,
+          "mode": "taxi",
+          "from_name": "钟楼",
+          "to_name": "回民街",
+          "route_name": null,
+          "duration_min": null,
+          "walk_min": null,
+          "fare_cny": null,
+          "instruction": "携带行李或线路停运时，可重新查询驾车或打车方案；费用与耗时未核验。",
+          "source": {
+            "kind": "inference",
+            "tool": null,
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_route",
+        "retrieved_at": "2026-10-14T09:26:34.691791+00:00",
+        "confidence": 0.7,
+        "note": "查询返回 1449 秒、1811 米",
+        "evidence_id": "map_f5cf584cc72a"
+      }
+    }
+  ],
+  "transport_coverage": [
+    {
+      "id": "leg_24bfdffe30ab48c6da6b",
+      "day_index": 1,
+      "date": "第2天",
+      "from_name": "西安城墙",
+      "to_name": "大雁塔",
+      "mode": "transit",
+      "kind": "local",
+      "status": "verified",
+      "reason": null,
+      "evidence_id": "map_029505c17232"
+    },
+    {
+      "id": "leg_3ec1e0edad2ab5b6047b",
+      "day_index": 1,
+      "date": "第2天",
+      "from_name": "大雁塔",
+      "to_name": "陕西历史博物馆",
+      "mode": "transit",
+      "kind": "local",
+      "status": "verified",
+      "reason": null,
+      "evidence_id": "map_c367175a69ea"
+    },
+    {
+      "id": "leg_addfb2cc5c5e1e8c8839",
+      "day_index": 2,
+      "date": "第3天",
+      "from_name": "钟楼",
+      "to_name": "回民街",
+      "mode": "transit",
+      "kind": "local",
+      "status": "verified",
+      "reason": null,
+      "evidence_id": "map_f5cf584cc72a"
+    },
+    {
+      "id": "leg_d85cf662c4895fca5b13",
+      "day_index": 0,
+      "date": "第1天",
+      "from_name": "西安北",
+      "to_name": "兵马俑",
+      "mode": "transit",
+      "kind": "arrival",
+      "status": "verified",
+      "reason": null,
+      "evidence_id": "map_bf0fba611095"
+    },
+    {
+      "id": "leg_495102edde7fb0b42f58",
+      "day_index": 0,
+      "date": "第1天",
+      "from_name": "深圳北",
+      "to_name": "西安北",
+      "mode": "高铁",
+      "kind": "intercity",
+      "status": "pending",
+      "reason": "城际班次未选择或未核验；需确认实际出发站、日期和班次。",
+      "evidence_id": null
+    },
+    {
+      "id": "leg_62187b12cd2f5482f7f7",
+      "day_index": 2,
+      "date": "第3天",
+      "from_name": "西安",
+      "to_name": "深圳市",
+      "mode": "高铁",
+      "kind": "intercity",
+      "status": "pending",
+      "reason": "城际班次未选择或未核验；需确认实际出发站、日期和班次。",
+      "evidence_id": null
+    }
+  ],
+  "days": [
+    {
+      "date": "第1天",
+      "weather": null,
+      "items": [
+        {
+          "time_slot": "08:00-12:00",
+          "title": "前往兵马俑及游览",
+          "kind": "activity",
+          "duration_min": 240,
+          "geo": {
+            "lng": 109.28196,
+            "lat": 34.386214
+          },
+          "place_ids": [
+            "place-8b3f28548a74"
+          ],
+          "fixed_time": false,
+          "tips": "建议预留充足时间，需从西安北站前往临潼区。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "12:00-13:30",
+          "title": "午餐",
+          "kind": "meal",
+          "duration_min": 90,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐品尝西安特色面食或羊肉泡馍。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "14:00-17:00",
+          "title": "休息与自由活动时间",
+          "kind": "rest",
+          "duration_min": 180,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "可在附近公园或酒店稍作休息。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "17:00-19:00",
+          "title": "晚餐",
+          "kind": "meal",
+          "duration_min": 120,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐尝试西安特色小吃。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "第2天",
+      "weather": null,
+      "items": [
+        {
+          "time_slot": "08:30-11:30",
+          "title": "游览西安城墙与大雁塔",
+          "kind": "activity",
+          "duration_min": 180,
+          "geo": null,
+          "place_ids": [
+            "place-59b6ab279f62",
+            "place-71ee456a43ca"
+          ],
+          "fixed_time": false,
+          "tips": "建议从永宁门登城墙，随后前往大雁塔。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "12:00-13:30",
+          "title": "午餐",
+          "kind": "meal",
+          "duration_min": 90,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐品尝西安特色面食或羊肉泡馍。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "14:00-17:00",
+          "title": "游览陕西历史博物馆",
+          "kind": "activity",
+          "duration_min": 180,
+          "geo": {
+            "lng": 108.955044,
+            "lat": 34.224199
+          },
+          "place_ids": [
+            "place-9048d5378db6"
+          ],
+          "fixed_time": false,
+          "tips": "建议提前预约门票，避免排队。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "17:00-19:00",
+          "title": "晚餐",
+          "kind": "meal",
+          "duration_min": 120,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐尝试西安特色小吃。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "第3天",
+      "weather": null,
+      "items": [
+        {
+          "time_slot": "09:00-12:00",
+          "title": "游览钟楼与回民街",
+          "kind": "activity",
+          "duration_min": 180,
+          "geo": null,
+          "place_ids": [
+            "place-773a7bca2768",
+            "place-b7f80db2721f"
+          ],
+          "fixed_time": false,
+          "tips": "建议从钟楼出发，步行至回民街。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "12:00-13:30",
+          "title": "午餐",
+          "kind": "meal",
+          "duration_min": 90,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐品尝西安特色面食或羊肉泡馍。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "14:00-17:00",
+          "title": "自由活动与返程准备",
+          "kind": "rest",
+          "duration_min": 180,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "可在附近商店购物或购买纪念品。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        },
+        {
+          "time_slot": "17:00-19:00",
+          "title": "晚餐",
+          "kind": "meal",
+          "duration_min": 120,
+          "geo": null,
+          "place_ids": [],
+          "fixed_time": false,
+          "tips": "推荐尝试西安特色小吃。",
+          "source": {
+            "kind": "inference",
+            "tool": "",
+            "retrieved_at": null,
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": null
+          }
+        }
+      ]
+    }
+  ],
+  "map_places": [
+    {
+      "id": "place-8b3f28548a74",
+      "name": "秦始皇兵马俑博物馆",
+      "query_name": "秦始皇兵马俑博物馆",
+      "geo": {
+        "lng": 109.28196,
+        "lat": 34.386214
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B0FFGXMLTU",
+      "day_indexes": [
+        0
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T09:26:26.399517+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-59b6ab279f62",
+      "name": "西安城墙",
+      "query_name": "西安城墙",
+      "geo": {
+        "lng": 108.948183,
+        "lat": 34.2759
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B001D0WP6V",
+      "day_indexes": [
+        1
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T08:23:28.977657+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-71ee456a43ca",
+      "name": "大雁塔",
+      "query_name": "大雁塔",
+      "geo": {
+        "lng": 108.964176,
+        "lat": 34.218229
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": null,
+      "day_indexes": [
+        1
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T07:17:18.532515+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-9048d5378db6",
+      "name": "陕西历史博物馆",
+      "query_name": "陕西历史博物馆",
+      "geo": {
+        "lng": 108.955044,
+        "lat": 34.224199
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B001D03PEX",
+      "day_indexes": [
+        1
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T08:23:27.947585+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-773a7bca2768",
+      "name": "钟楼",
+      "query_name": "钟楼",
+      "geo": {
+        "lng": 108.94774,
+        "lat": 34.259968
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B0KUNLRP4V",
+      "day_indexes": [
+        2
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T08:23:34.381767+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-b7f80db2721f",
+      "name": "回民街",
+      "query_name": "回民街",
+      "geo": {
+        "lng": 108.936378,
+        "lat": 34.264587
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B001D140J1",
+      "day_indexes": [
+        2
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T09:12:31.464787+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    },
+    {
+      "id": "place-cdf4a98c80ba",
+      "name": "西安北站",
+      "query_name": "西安北",
+      "geo": {
+        "lng": 108.938757,
+        "lat": 34.37666
+      },
+      "coordinate_system": "GCJ-02",
+      "poi_id": "B001D09TZP",
+      "day_indexes": [
+        0,
+        2
+      ],
+      "source": {
+        "kind": "tool",
+        "tool": "data__amap_geocode",
+        "retrieved_at": "2026-10-14T09:26:22.382767+00:00",
+        "confidence": 0.7,
+        "note": null,
+        "evidence_id": null
+      }
+    }
+  ],
+  "map_pending": [],
+  "travel_quotes": [],
+  "hotel_search": null,
+  "attraction_rules": [],
+  "rail_revalidation": [],
+  "budget_estimate": {
+    "total_cny": 3000.0,
+    "breakdown": [
+      {
+        "item": "交通（深圳-西安往返）",
+        "amount_cny": 1500.0
+      },
+      {
+        "item": "住宿（3晚）",
+        "amount_cny": 600.0
+      },
+      {
+        "item": "餐饮",
+        "amount_cny": 400.0
+      },
+      {
+        "item": "门票与市内交通",
+        "amount_cny": 500.0
+      }
+    ]
+  },
+  "unconfirmed": [
+    "出发日期未定，铁路班次、时刻与票价无法核验。",
+    "天气信息未核验，参考日期为2026-10-17（系统示例）。",
+    "市内交通路线与具体费用未核验。",
+    "住宿建议未确认。",
+    "天气参考日期为 2026-10-17，这是系统随机示例，不代表已确认的行程日期；确定行期后应重新查询。",
+    "s3：日期未定，铁路班次、时刻、票价与余票尚未核验，补充日期后查询。",
+    "s4：查询到达后前往游览区域的接驳及每天主要景点间必要的移动路线；每条实际返回的路线都须纳入对应交通段，不能只保留城际班次未能核验；本地模型取数预算已结束，该项尚未核验；保留待确认，不继续重复查询。",
+    "s5：查询假设参考日期2026-10-17起的真实天气；明确说明该日期是系统抽取的示例，不代表确定行期未能核验；Error: Client network socket disconnected before secure TLS connection was established",
+    "地图暂不可用：行程地点尚无已核验坐标。",
+    "多日行程的景点接驳/市内路线尚未纳入已核验交通段；当前交通清单可能只包含城际班次。",
+    "大雁塔→陕西历史博物馆：公共交通路线未能核验。",
+    "第2天 大雁塔→陕西历史博物馆 路线未核验；出发前请按实际开放与交通情况查询。",
+    "钟楼→回民街：公共交通路线未能核验。",
+    "第3天 钟楼→回民街 路线未核验；出发前请按实际开放与交通情况查询。",
+    "回民街→西安北站：公共交通路线未能核验。",
+    "交通尚有未核验路段，请查看逐段状态并补查；未查金额和耗时保持未知。"
+  ],
+  "follow_up_questions": [
+    "请提供具体的出发日期以便查询铁路班次。",
+    "是否需要调整行程以适应天气变化？"
+  ]
+}

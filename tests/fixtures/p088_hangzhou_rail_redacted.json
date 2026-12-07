@@ -1,0 +1,91 @@
+{
+  "source": "p088 rail fields only; historical snapshot",
+  "queries": [
+    {
+      "arguments": {
+        "date": "2026-11-07",
+        "fromStation": "上海",
+        "toStation": "杭州"
+      },
+      "rows": [
+        {
+          "start_date": "2026-11-07",
+          "arrive_date": "2026-11-07",
+          "start_train_code": "G219",
+          "from_station": "上海虹桥",
+          "to_station": "杭州东",
+          "start_time": "07:04",
+          "arrive_time": "07:49",
+          "lishi": "00:45",
+          "prices": [
+            {
+              "seat_name": "二等座",
+              "num": "有",
+              "price": 78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "date": "2026-11-08",
+        "fromStation": "杭州",
+        "toStation": "上海"
+      },
+      "rows": [
+        {
+          "start_date": "2026-11-08",
+          "arrive_date": "2026-11-08",
+          "start_train_code": "G248",
+          "from_station": "杭州东",
+          "to_station": "上海虹桥",
+          "start_time": "18:40",
+          "arrive_time": "19:25",
+          "lishi": "00:45",
+          "prices": [
+            {
+              "seat_name": "二等座",
+              "num": "有",
+              "price": 87
+            }
+          ]
+        },
+        {
+          "start_date": "2026-11-08",
+          "arrive_date": "2026-11-08",
+          "start_train_code": "G264",
+          "from_station": "杭州东",
+          "to_station": "上海虹桥",
+          "start_time": "18:45",
+          "arrive_time": "19:30",
+          "lishi": "00:45",
+          "prices": [
+            {
+              "seat_name": "二等座",
+              "num": "无",
+              "price": 73
+            }
+          ]
+        },
+        {
+          "start_date": "2026-11-08",
+          "arrive_date": "2026-11-08",
+          "start_train_code": "G7562",
+          "from_station": "杭州东",
+          "to_station": "上海虹桥",
+          "start_time": "19:38",
+          "arrive_time": "20:23",
+          "lishi": "00:45",
+          "prices": [
+            {
+              "seat_name": "二等座",
+              "num": "有",
+              "price": 87
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

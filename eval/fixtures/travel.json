@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "data__amap_geocode": {
+      "data": [{
+        "id": "fixture-west-lake",
+        "name": "西湖",
+        "location": "120.143,30.245",
+        "formatted_address": "浙江省杭州市西湖区西湖景区",
+        "type": "风景名胜"
+      }]
+    },
+    "fixture__geo": {
+      "data": {
+        "name": "杭州东站",
+        "lat": 30.274,
+        "lng": 120.155
+      }
+    },
+    "fixture__weather": {
+      "data": {
+        "daily": {
+          "time": ["2026-10-01"],
+          "temperature_2m_min": [20],
+          "temperature_2m_max": [28],
+          "weather_code": [1]
+        }
+      }
+    },
+    "fixture__route": {
+      "data": "Route (driving): 12.4 km, ~31 min."
+    },
+    "fixture__search": {
+      "data": {
+        "results": ["西湖", "灵隐寺"]
+      }
+    },
+    "fixture__clock": {
+      "data": {
+        "opening_time": "09:47"
+      }
+    }
+  }
+}

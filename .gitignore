@@ -1,0 +1,104 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*cookies*.json
+storageState*.json
+*.har
+
+# Private runtime state, evidence, exports, and scratch files
+/data/
+/runs/
+/artifacts/
+/backups/
+/output/
+/plans/
+/docs/
+/tmp/
+/pytest-tmp/
+pytest-tmp/
+/.tmp_probe/
+/msg-restore.txt
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.orig
+*.ref/
+*.log
+*.jsonl
+# 例外：评测数据集与人工标注样本
+!eval/**/*.jsonl
+*.tmp
+*.swp
+*.dmp
+*.zip
+*.7z
+
+# Development environments and rebuildable output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.cache/
+.coverage
+coverage/
+htmlcov/
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+tmp-playwright-local/
+tmp-web-test/
+.playwright-cli/
+
+# Machine-specific editor and agent state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.executor-worktrees/
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+
+# Markdown 只保留根 README：设计稿、计划、数据字典、变更记录都不入公开仓库。
+*.md
+!/README.md
+# 例外：这是 Judge 评测的 rubric 数据，不是文档——agent/evaluation/judge.py
+# 直接读取它，删掉会让 test_judge 失败。
+!eval/judge_rubrics/*.md
+
+# Only the reproducible MCP manifests belong in Git
+.mcp/*
+!.mcp/rail/
+.mcp/rail/*
+!.mcp/rail/package.json
+!.mcp/rail/package-lock.json
+!.mcp/osm/
+.mcp/osm/*
+!.mcp/osm/package.json
+!.mcp/osm/package-lock.json
+!.mcp/flyai/
+.mcp/flyai/*
+!.mcp/flyai/package.json
+!.mcp/flyai/package-lock.json
+
+# Desktop PyInstaller build artifacts and dedicated build venv
+/build/
+/dist/
+/.venv-desktop/

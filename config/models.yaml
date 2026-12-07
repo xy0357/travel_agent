@@ -1,0 +1,28 @@
+# 所有价格单位：人民币元 / 每 100 万 token。
+# 仅用于展示估算，不代表服务商账单；请按实际接入服务商计费表自行调整。
+models:
+  # OpenAI GPT-4o 公开参考折算价（人民币元 / 百万 token）。
+  gpt-4o:
+    input: 18.0
+    output: 72.0
+    cached_input: 9.0
+  # OpenAI GPT-4o-mini 公开参考折算价（人民币元 / 百万 token）。
+  gpt-4o-mini:
+    input: 1.0
+    output: 4.0
+    cached_input: 0.5
+  # DeepSeek Chat 官方公开参考价（人民币元 / 百万 token）。
+  deepseek-chat:
+    input: 2.0
+    output: 8.0
+    cached_input: 0.2
+  # GLM-4.7-Flash 官方当前免费；受活动期限、额度及服务条款约束。
+  glm-4.7-flash:
+    input: 0.0
+    output: 0.0
+    cached_input: 0.0
+  # 本地 Ollama 模型零 API 费用估算。
+  qwen3.5:4b-64k:
+    input: 0.0
+    output: 0.0
+    cached_input: 0.0

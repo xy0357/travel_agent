@@ -1,0 +1,17 @@
+mcp==2.2.0 # MCP Python SDK 2.x，对应 2026-07-28 无状态规范
+openai==3.15.0 # 仅用其 HTTP 客户端能力，指向兼容 base_url
+httpx==0.28.1
+httpx2==2.16.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+PyYAML==6.0.3
+# 本地 UI 的 ASGI 适配层
+starlette==1.6.0
+uvicorn==0.53.0
+# 测试
+pytest==9.1.1
+pytest-asyncio==1.4.0
+respx==0.23.1
+# 代码质量
+ruff==0.16.8

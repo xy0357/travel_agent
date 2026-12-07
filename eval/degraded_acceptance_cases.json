@@ -1,0 +1,29 @@
+[
+  {
+    "id": "full-xian-future",
+    "turns": [
+      {
+        "query": "2026年12月12日至13日，从北京去西安玩2天，2名成人，总预算6000元，含往返交通和1晚住宿，想去大雁塔、城墙。比较铁路和航班费用；没有航班API时明确待配置，日期超出天气或铁路查询范围时说明，禁止用其他日期冒充。请查小红书攻略，保留来源并安排接驳。",
+        "expected": {
+          "origin": "北京",
+          "destination": "西安",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "travelers": 2,
+          "budget_cny": 6000,
+          "tools": [
+            "amap_geocode",
+            "search_notes"
+          ],
+          "forbid_tools": [
+            "weather_forecast"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  }
+]

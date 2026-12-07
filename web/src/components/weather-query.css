@@ -1,0 +1,15 @@
+.day-weather-query { display: grid; gap: 8px; max-width: 34rem; color: var(--muted); font-size: 12px; }
+.day-weather-summary { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--ink); line-height: 1.6; }
+.day-weather-summary svg { flex: 0 0 auto; margin-top: 2px; }
+.day-weather-query small { line-height: 1.6; }
+.day-weather-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.day-weather-controls label { display: flex; align-items: center; gap: 6px; }
+.day-weather-controls select, .day-weather-controls button { min-height: 32px; padding: 5px 9px; border: 1px solid var(--line); border-radius: var(--control-radius, 5px); background: var(--surface); color: var(--ink); font: inherit; }
+.day-weather-controls select { max-width: 13rem; }
+.day-weather-controls button { cursor: pointer; }
+.day-weather-controls button:hover:not(:disabled) { background: var(--accent-soft); }
+.day-weather-controls button:focus-visible, .day-weather-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.day-weather-controls button:disabled { opacity: .55; cursor: wait; }
+.day-weather-status, .day-weather-error { margin: 0; line-height: 1.6; }
+.day-weather-error { color: var(--red); }
+@media (max-width: 760px) { .day-heading:has(.day-weather-query) { align-items: flex-start; flex-direction: column; gap: 12px; } }

@@ -1,0 +1,26 @@
+{
+  "name": "旅程 · Travel Agent",
+  "short_name": "旅程",
+  "description": "多助手群聊协作旅行规划与离线随身伴游",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ededed",
+  "theme_color": "#fcfbf9",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "便携伴游模式",
+      "short_name": "伴游",
+      "description": "断网秒开今日日程与大字问路卡",
+      "url": "/?portable=1"
+    }
+  ]
+}

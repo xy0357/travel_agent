@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-11-21T22:52:52.723319+00:00",
+  "metrics": {
+    "pass_rate": 1.0,
+    "format_pass_rate": 1.0,
+    "retry_convergence_rate": 1.0,
+    "tool_reuse_rate": 0.9643
+  },
+  "staged_comparison": {
+    "staged_on": {
+      "format_pass_rate": 1.0,
+      "first_token_latency_ms": 123.0,
+      "retry_convergence_rate": 1.0,
+      "tool_reuse_rate": 1.0
+    },
+    "staged_off": {
+      "format_pass_rate": 0.5,
+      "first_token_latency_ms": 72.0,
+      "retry_convergence_rate": 0.5,
+      "tool_reuse_rate": 0.5
+    }
+  }
+}

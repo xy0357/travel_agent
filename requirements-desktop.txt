@@ -1,0 +1,4 @@
+# Desktop-only dependencies. Production builds can generate hashes via `pip-compile --generate-hashes` / `pip hash`.
+pyinstaller>=6.10.0,<7.0
+pywebview>=5.3,<7.0
+tzdata>=2024.1,<2028.0

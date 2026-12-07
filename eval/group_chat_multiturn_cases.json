@@ -1,0 +1,242 @@
+{
+  "version": "1.1",
+  "description": "6-category multi-turn group-chat regression benchmark covering reply-to partial patch, mid-run steering, direct @tool + adopt + timeline, staged reasoning convergence, sight/dining multi-day partial patch, and background enrichment fusion + retry.",
+  "categories": [
+    "reply_rail_station_change",
+    "midrun_steer_budget_time",
+    "direct_mention_then_adopt",
+    "staged_reasoning_convergence",
+    "sight_partial_patch_and_multiday",
+    "background_enrichment_fusion_retry"
+  ],
+  "cases": [
+    {
+      "id": "gc-reply-early-shift",
+      "category": "reply_rail_station_change",
+      "title": "回复返程车次卡要求早半小时",
+      "base_query": "2026-10-26，上海出发去苏州玩1天，1名成人，预算800元，往返高铁二等座，想去拙政园、平江路。",
+      "followup_query": "@本地模型 换一班早半小时的",
+      "reply_to": {
+        "call_id": "rail_ret_old",
+        "tool": "rail__get-tickets",
+        "persona": "12306",
+        "card_type": "rail",
+        "item_label": "G2193",
+        "summary": "12306 · G2193 苏州北→上海虹桥 18:52-19:15"
+      },
+      "expected": {
+        "direction": "return",
+        "train_code": "G7018",
+        "to_station_contains": "上海虹桥",
+        "preserve_outbound_train": "G550",
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-reply-station-swap",
+      "category": "reply_rail_station_change",
+      "title": "回复返程车次卡改到达站到上海站",
+      "base_query": "2026-10-26，上海出发去苏州玩1天，1名成人，预算800元，往返高铁二等座，想去拙政园、平江路。",
+      "followup_query": "@本地模型 换一班早半小时的，改到上海站",
+      "reply_to": {
+        "call_id": "rail_ret_old",
+        "tool": "rail__get-tickets",
+        "persona": "12306",
+        "card_type": "rail",
+        "item_label": "G2193",
+        "summary": "12306 · G2193 苏州北→上海虹桥 18:52-19:15"
+      },
+      "expected": {
+        "direction": "return",
+        "train_code": "G7018",
+        "to_station_contains": "上海站",
+        "preserve_outbound_train": "G550",
+        "drop_old_return_transfer_to": "苏州北站",
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-steer-budget-down",
+      "category": "midrun_steer_budget_time",
+      "title": "运行中插话压缩预算并保持返程上海虹桥",
+      "initial_query": "上海出发去苏州1天，预算800",
+      "steer_query": "@本地模型 预算再便宜一点到 ¥640，返程还是上海虹桥",
+      "reply_to": {
+        "call_id": "rail_call_1",
+        "tool": "rail__get-tickets",
+        "persona": "12306",
+        "card_type": "rail",
+        "summary": "12306 · G9504，苏州南 20:55 至 上海松江 21:10，二等座 ¥45/人"
+      },
+      "expected": {
+        "steered": true,
+        "pending_sections": ["return_rail", "transfer", "budget"],
+        "budget_before": 700,
+        "budget_after": 640
+      }
+    },
+    {
+      "id": "gc-steer-early-return",
+      "category": "midrun_steer_budget_time",
+      "title": "运行中回复车次插话提前返程时间",
+      "initial_query": "上海出发去苏州1天，预算800",
+      "steer_query": "@本地模型 返程改到19:30前从苏州站到上海虹桥",
+      "reply_to": {
+        "call_id": "rail_call_2",
+        "tool": "rail__get-tickets",
+        "persona": "12306",
+        "card_type": "rail",
+        "summary": "12306 · G9504，苏州南 20:55 至 上海松江 21:10，二等座 ¥45/人"
+      },
+      "expected": {
+        "steered": true,
+        "pending_sections": ["return_rail", "transfer", "budget"],
+        "budget_before": 700,
+        "budget_after": 680
+      }
+    },
+    {
+      "id": "gc-direct-rail-then-adopt",
+      "category": "direct_mention_then_adopt",
+      "title": "@12306 直呼查晚间高铁不改右栏，采纳后更新行程并还原全历史",
+      "seed_query": "上海出发去苏州1天，预算800",
+      "direct_queries": [
+        "@12306 查明晚 20:00 后苏州到上海虹桥的二等座"
+      ],
+      "adopt_query": "@本地模型 改用这班车次（G9504）更新行程",
+      "expected": {
+        "direct_count": 1,
+        "expected_personas": ["12306"],
+        "preserve_title": "上海出发去苏州1天，预算800",
+        "timeline_runs": 3
+      }
+    },
+    {
+      "id": "gc-direct-amap-weather-then-adopt",
+      "category": "direct_mention_then_adopt",
+      "title": "@高德 与 @气象 连续直呼后再采纳并验证跨轮 timeline 聚合",
+      "seed_query": "上海出发去苏州1天，预算800",
+      "direct_queries": [
+        "@高德 平江路打车到苏州站要多久",
+        "@气象 周六苏州下雨吗"
+      ],
+      "adopt_query": "@本地模型 采用到行程，更新平江路到苏州站打车接驳",
+      "expected": {
+        "direct_count": 2,
+        "expected_personas": ["高德地图", "气象"],
+        "preserve_title": "上海出发去苏州1天，预算800",
+        "timeline_runs": 4
+      }
+    },
+    {
+      "id": "gc-staged-rail-repair",
+      "category": "staged_reasoning_convergence",
+      "title": "分阶段规划+有界修复对比：景点遗漏一次性收敛",
+      "query": "2026-10-01，杭州1日游，预算1000，安排西湖游览",
+      "fault_kind": "missing_requested_place",
+      "expected": {
+        "staged_on_status": "submitted",
+        "staged_on_schema_ok": true
+      }
+    },
+    {
+      "id": "gc-staged-budget-repair",
+      "category": "staged_reasoning_convergence",
+      "title": "分阶段规划+有界修复对比：预算口径失配收敛",
+      "query": "2026-10-01，杭州1日游，预算1200，安排西湖慢游",
+      "fault_kind": "budget_mismatch",
+      "expected": {
+        "staged_on_status": "submitted",
+        "staged_on_schema_ok": true
+      }
+    },
+    {
+      "id": "gc-p4-sight-replace",
+      "category": "sight_partial_patch_and_multiday",
+      "title": "单日景点局部替换（把拙政园换成留园，0 LLM 调用）",
+      "days": 1,
+      "base_query": "2026-10-26，上海出发去苏州玩1天，1名成人，预算800元，往返高铁二等座，想去拙政园、平江路。",
+      "followup_query": "@本地模型 把拙政园换成留园",
+      "expected": {
+        "op": "replace",
+        "target_day_index": 0,
+        "added_title": "留园",
+        "removed_title": "拙政园",
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-p4-multiday-day2-add",
+      "category": "sight_partial_patch_and_multiday",
+      "title": "两日游按天隔离局部加餐（第2天加上松鹤楼，第1天零改动）",
+      "days": 2,
+      "base_query": "2026-10-26至2026-10-27，上海出发去苏州玩2天，1名成人，预算1600元，往返高铁二等座。",
+      "followup_query": "@本地模型 第2天加上松鹤楼",
+      "expected": {
+        "op": "add",
+        "target_day_index": 1,
+        "added_title": "松鹤楼",
+        "added_kind": "meal",
+        "preserve_day0": true,
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-p5-bg-enrichment-highlights-retry",
+      "category": "background_enrichment_fusion_retry",
+      "title": "后台攻略摘要结构化提炼、失败单源重试与主行程隔离",
+      "query": "2026-10-26，上海出发去苏州玩1天，预算800",
+      "expected": {
+        "initial_succeeded": ["点点"],
+        "initial_failed": ["小红书"],
+        "retried_succeeded": ["点点", "小红书"],
+        "min_highlights": 2,
+        "redact_token": "placeholder-eval-token"
+      }
+    },
+    {
+      "id": "gc-p12-time-shift-and-rail-guard",
+      "category": "micro_patch_time_swap_budget",
+      "title": "景点游玩时长微调与回站高铁缓冲红线护栏（0 LLM 调用）",
+      "days": 1,
+      "base_query": "2026-10-26，上海出发去苏州玩1天，1名成人，预算800元，往返高铁二等座，想去拙政园、平江路。",
+      "followup_query": "@本地模型 拙政园多玩半小时",
+      "overflow_followup_query": "@本地模型 拙政园延长4小时",
+      "expected": {
+        "op": "time_shift",
+        "target_slot": "09:00-12:00",
+        "guard_overflow_rejected": true,
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-p12-multiday-day-swap",
+      "category": "micro_patch_time_swap_budget",
+      "title": "两日游多日日程互换与交通/地图索引重绑定（0 LLM 调用）",
+      "days": 2,
+      "base_query": "2026-10-26至2026-10-27，上海出发去苏州玩2天，1名成人，预算1600元，往返高铁二等座。",
+      "followup_query": "@本地模型 第1天和第2天行程互换",
+      "expected": {
+        "op": "day_swap",
+        "day0_first_title": "寒山寺",
+        "day1_first_title": "拙政园",
+        "zero_llm_calls": true
+      }
+    },
+    {
+      "id": "gc-p12-budget-cap-and-lodging-area",
+      "category": "micro_patch_time_swap_budget",
+      "title": "预算上限重调与具体住宿片区局部替换（0 LLM 调用）",
+      "days": 2,
+      "base_query": "2026-10-26至2026-10-27，上海出发去苏州玩2天，1名成人，预算1600元，往返高铁二等座。",
+      "followup_query": "@本地模型 预算降到1200元，住宿改到观前街附近",
+      "expected": {
+        "op": "lodging_area",
+        "budget_cap": 1200.0,
+        "lodging_title_contains": "观前街",
+        "expected_diff_sections": ["lodging", "budget"],
+        "zero_llm_calls": true
+      }
+    }
+  ]
+}

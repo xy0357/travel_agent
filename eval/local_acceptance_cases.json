@@ -1,0 +1,375 @@
+[
+  {
+    "id": "full-shanghai",
+    "turns": [
+      {
+        "query": "2026年11月7日至11月8日，从南京去上海玩2天，2名成人，总预算3000元，包含往返二等座、1晚住宿、餐饮和门票。想去外滩和豫园，公共交通为主。请先核验坐标、逐日天气、往返铁路班次票价及小红书攻略，能读正文则读取。列明来源、失败项和预算分项，不编造票价；每天只安排2至3个景点。",
+        "expected": {
+          "origin": "南京",
+          "destination": "上海",
+          "start_date": "2026-11-07",
+          "end_date": "2026-11-08",
+          "travelers": 2,
+          "budget_cny": 3000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes",
+            "get_note_content"
+          ],
+          "required_places": [
+            "外滩",
+            "豫园"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ],
+          "daily_attractions_min": 2,
+          "daily_attractions_max": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "full-hangzhou",
+    "turns": [
+      {
+        "query": "2026年11月7日至11月8日，从上海去杭州玩2天，3名成人含两位65岁长辈，总预算5000元，含往返铁路和1晚住宿。想去西湖和孤山，不爬山，每天步行不超过4公里、午间休息。请先核验坐标、逐日天气、往返铁路班次票价及小红书攻略，能读正文则读取。列明来源、失败项和预算分项，不编造票价；每天只安排2至3个景点。",
+        "expected": {
+          "origin": "上海",
+          "destination": "杭州",
+          "start_date": "2026-11-07",
+          "end_date": "2026-11-08",
+          "travelers": 3,
+          "budget_cny": 5000,
+          "walking_limit_km": 4,
+          "daily_attractions_min": 2,
+          "daily_attractions_max": 3,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes",
+            "get_note_content"
+          ],
+          "required_places": [
+            "西湖",
+            "孤山"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "full-xian",
+    "turns": [
+      {
+        "query": "2026年11月12日至11月13日，从北京去西安玩2天，2名成人，总预算6000元，包含往返二等座铁路、1晚住宿、餐饮和门票。想去大雁塔和西安城墙，公共交通为主。请核验景点与车站坐标、两天逐日天气、实际日期双向铁路班次和席别票价；搜索小红书攻略并读取至少一篇正文，区分搜索摘要与正文。为车站到景点、景点之间及返程到站安排必要接驳，列明每段来源和未核验项。费用说明按人、按间和按晚的计价单位，不编造车次、票价或已核验状态；每天只安排2至3个景点。",
+        "expected": {
+          "origin": "北京",
+          "destination": "西安",
+          "start_date": "2026-11-12",
+          "end_date": "2026-11-13",
+          "travelers": 2,
+          "budget_cny": 6000,
+          "daily_attractions_min": 2,
+          "daily_attractions_max": 3,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes",
+            "get_note_content",
+            "amap_geocode",
+            "amap_route"
+          ],
+          "required_places": [
+            "大雁塔",
+            "城墙"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "full-suzhou",
+    "turns": [
+      {
+        "query": "2026年11月9日，从上海去苏州当天往返玩1天，1名成人，预算800元含二等座、公交、餐饮和门票，不住酒店。想去拙政园和平江路。请先核验坐标、逐日天气、往返铁路班次票价及小红书攻略，能读正文则读取。列明来源、失败项和预算分项，不编造票价；每天只安排2至3个景点。",
+        "expected": {
+          "origin": "上海",
+          "destination": "苏州",
+          "start_date": "2026-11-09",
+          "end_date": "2026-11-09",
+          "travelers": 1,
+          "budget_cny": 800,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes",
+            "get_note_content"
+          ],
+          "required_places": [
+            "拙政园",
+            "平江路"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ],
+          "daily_attractions_min": 2,
+          "daily_attractions_max": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "full-chengdu-family",
+    "turns": [
+      {
+        "query": "2026年11月10日至11月11日，从重庆去成都玩2天，2名成人和1名8岁儿童共3人，总预算4000元，含往返铁路、1晚住宿和门票，想去熊猫基地、人民公园，避免早晚长距离接驳，儿童优惠不确定须标待确认。请先核验坐标、逐日天气、往返铁路班次票价及小红书攻略，能读正文则读取。列明来源、失败项和预算分项，不编造票价；每天只安排2至3个景点。",
+        "expected": {
+          "origin": "重庆",
+          "destination": "成都",
+          "start_date": "2026-11-10",
+          "end_date": "2026-11-11",
+          "travelers": 3,
+          "budget_cny": 4000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes",
+            "get_note_content"
+          ],
+          "forbid_places": [
+            "孤山",
+            "豫园",
+            "西湖"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ],
+          "daily_attractions_min": 2,
+          "daily_attractions_max": 3,
+          "required_places": [
+            "熊猫基地",
+            "人民公园"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial-shanghai-date",
+    "turns": [
+      {
+        "query": "从南京去上海玩2天，2人，预算3000元，想去外滩和豫园，日期还没有定。先问我需要补充的信息，不要虚构具体行期。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "日期补充为2026年11月7日至11月8日，两位都是成人，预算包含往返二等座和1晚住宿。按前面说的目的地安排，查天气、往返铁路班次票价和小红书攻略，来源失败明确说明。",
+        "expected": {
+          "origin": "南京",
+          "destination": "上海",
+          "start_date": "2026-11-07",
+          "end_date": "2026-11-08",
+          "travelers": 2,
+          "budget_cny": 3000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes"
+          ],
+          "required_places": [
+            "外滩",
+            "豫园"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial-hangzhou-origin",
+    "turns": [
+      {
+        "query": "想去杭州玩2天，2026年11月7日至11月8日，3名成人含两位65岁长辈，预算5000元，不爬山，要午休。出发地稍后补充，请先问缺少的信息。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "我们从上海出发，二等座往返，住1晚。请按刚才的日期、人数和预算，安排西湖、孤山，查询天气、铁路票价和小红书慢游经验，不编造数据。",
+        "expected": {
+          "origin": "上海",
+          "destination": "杭州",
+          "start_date": "2026-11-07",
+          "end_date": "2026-11-08",
+          "travelers": 3,
+          "budget_cny": 5000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes"
+          ],
+          "required_places": [
+            "西湖",
+            "孤山"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial-xian-destination",
+    "turns": [
+      {
+        "query": "我们2名成人从北京出发，2026年11月12日至11月13日玩2天，总预算6000元含交通住宿，想看历史文化，目的地我下一条补充。先不要猜目的地。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "目的地确定西安，想去大雁塔和城墙。请沿用之前的日期、人数、预算及出发地，查天气、往返铁路车次票价、小红书攻略和门票来源，说明未核验项。",
+        "expected": {
+          "origin": "北京",
+          "destination": "西安",
+          "start_date": "2026-11-12",
+          "end_date": "2026-11-13",
+          "travelers": 2,
+          "budget_cny": 6000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ],
+          "required_places": [
+            "大雁塔",
+            "城墙"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial-suzhou-three-turns",
+    "turns": [
+      {
+        "query": "想去苏州逛园林，我从上海出发，日期、人数和预算稍后补充。先告诉我还需要什么信息，不要直接给一份虚构日期的成品。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "日期是2026年11月9日，当天往返1天，我1名成人，预算下一条告诉你。先不要按默认预算生成完整方案。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "总预算800元，包括往返二等座、公交、餐饮和门票，不住酒店。请按前面说的苏州当天往返，安排拙政园和平江路，查天气、往返铁路和小红书攻略，列出来源和未核验项。",
+        "expected": {
+          "origin": "上海",
+          "destination": "苏州",
+          "start_date": "2026-11-09",
+          "end_date": "2026-11-09",
+          "travelers": 1,
+          "budget_cny": 800,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes"
+          ],
+          "required_places": [
+            "拙政园",
+            "平江路"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial-destination-correction",
+    "turns": [
+      {
+        "query": "从南京出发，2026年11月7日至11月8日，2名成人，预算3000元含铁路和1晚住宿，去上海还是杭州还没确定，请先问我要选哪里。",
+        "expected": {
+          "clarify": true,
+          "forbid_tools": [
+            "weather_forecast",
+            "rail__"
+          ]
+        }
+      },
+      {
+        "query": "确定不去上海，改去杭州，日期、人数、预算和出发地都按前面那条。想去西湖和断桥，请查杭州逐日天气、往返铁路班次和费用、小红书攻略，不要混入上海的点位。",
+        "expected": {
+          "origin": "南京",
+          "destination": "杭州",
+          "start_date": "2026-11-07",
+          "end_date": "2026-11-08",
+          "travelers": 2,
+          "budget_cny": 3000,
+          "tools": [
+            "weather_forecast",
+            "rail__",
+            "search_notes"
+          ],
+          "required_places": [
+            "西湖",
+            "断桥残雪"
+          ],
+          "forbid_map_terms": [
+            "消防",
+            "派出所"
+          ]
+        }
+      }
+    ]
+  }
+]

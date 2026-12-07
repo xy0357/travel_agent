@@ -1,0 +1,23 @@
+default_profile: ollama-qwen3.5-4b
+profiles:
+  ollama-qwen3.5-4b:
+    label: Qwen3.5 4B · 本地 64K
+    model: qwen3.5:4b-64k
+    provider: ollama
+    base_url_env: OLLAMA_BASE_URL
+    api_key_env: ''
+  openai-gpt:
+    label: OpenAI GPT-4o
+    model: gpt-4o
+    base_url_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+  deepseek-chat:
+    label: DeepSeek Chat
+    model: deepseek-chat
+    base_url_env: DEEPSEEK_BASE_URL
+    api_key_env: DEEPSEEK_API_KEY
+  glm-4.7-flash:
+    label: GLM-4.7-Flash
+    model: glm-4.7-flash
+    base_url_env: GLM_BASE_URL
+    api_key_env: GLM_API_KEY

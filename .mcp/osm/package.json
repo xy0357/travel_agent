@@ -1,0 +1,8 @@
+{
+  "name": "journey-osm-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "osm-mcp-server": "https://codeload.github.com/tpp6me/osm-mcp-server/tar.gz/89230b7ed01e9b8cec644e1d54838d15913af72f"
+  }
+}

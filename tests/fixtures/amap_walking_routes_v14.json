@@ -1,0 +1,392 @@
+{
+  "description": "Four redacted saved AMap route calls used for offline walking-distance regressions. Not a live acceptance result.",
+  "routes": [
+    {
+      "call_id": "map_4c2c14ffd72c",
+      "tool": "data__amap_route",
+      "arguments": {
+        "origin": "120.135764,30.251448",
+        "destination": "120.139095,30.230233",
+        "mode": "transit",
+        "city": "杭州"
+      },
+      "result": {
+        "ok": true,
+        "tool": "data__amap_route",
+        "data": {
+          "mode": "transit",
+          "routes": [
+            {
+              "distance_m": "3807",
+              "walking_distance_m": "644",
+              "duration_s": "1613",
+              "fare_cny": "2.0"
+            },
+            {
+              "distance_m": "3806",
+              "walking_distance_m": "1506",
+              "duration_s": "2157",
+              "fare_cny": "3.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "map_8b5c54aebe7c",
+      "tool": "data__amap_route",
+      "arguments": {
+        "origin": "120.212605,30.290846",
+        "destination": "120.151347,30.258151",
+        "mode": "transit",
+        "city": "杭州"
+      },
+      "result": {
+        "ok": true,
+        "tool": "data__amap_route",
+        "data": {
+          "mode": "transit",
+          "routes": [
+            {
+              "distance_m": "8868",
+              "walking_distance_m": "1568",
+              "duration_s": "2622",
+              "fare_cny": "3.0"
+            },
+            {
+              "distance_m": "9336",
+              "walking_distance_m": "759",
+              "duration_s": "2808",
+              "fare_cny": "5.0"
+            },
+            {
+              "distance_m": "10202",
+              "walking_distance_m": "870",
+              "duration_s": "2734",
+              "fare_cny": "6.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "map_cb1bd1054fc7",
+      "tool": "data__amap_route",
+      "arguments": {
+        "origin": "120.139095,30.230233",
+        "destination": "120.212605,30.290846",
+        "mode": "transit",
+        "city": "杭州"
+      },
+      "result": {
+        "ok": true,
+        "tool": "data__amap_route",
+        "data": {
+          "mode": "transit",
+          "routes": [
+            {
+              "distance_m": "14229",
+              "walking_distance_m": "621",
+              "duration_s": "3494",
+              "fare_cny": "6.0"
+            },
+            {
+              "distance_m": "15851",
+              "walking_distance_m": "735",
+              "duration_s": "3507",
+              "fare_cny": "7.0"
+            },
+            {
+              "distance_m": "15639",
+              "walking_distance_m": "900",
+              "duration_s": "5017",
+              "fare_cny": "5.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "map_dcaf98b3ecfe",
+      "tool": "data__amap_route",
+      "arguments": {
+        "origin": "120.144302,30.246255",
+        "destination": "120.135764,30.251448",
+        "mode": "walking",
+        "city": "杭州"
+      },
+      "result": {
+        "ok": true,
+        "tool": "data__amap_route",
+        "data": {
+          "mode": "walking",
+          "routes": [
+            {
+              "distance_m": "861",
+              "duration_s": "689"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "replay_context": {
+    "itinerary": {
+      "answer": "Saved offline replay sample.",
+      "request_summary": {
+        "origin": "南京",
+        "destination": "杭州",
+        "start_date": "2026-10-26",
+        "end_date": "2026-10-27",
+        "travelers": 2,
+        "budget_cny": 3000.0,
+        "preferences": [
+          "不去上海",
+          "必去西湖、断桥"
+        ],
+        "room_count": null
+      },
+      "days": [
+        {
+          "date": "2026-10-26",
+          "items": [
+            {
+              "title": "抵达杭州东",
+              "kind": "transport",
+              "place_ids": [],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "游览断桥残雪",
+              "kind": "activity",
+              "place_ids": [
+                "place-6238967200f7"
+              ],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "午餐休息",
+              "kind": "meal",
+              "place_ids": [],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "游览孤山",
+              "kind": "activity",
+              "place_ids": [],
+              "source": {
+                "kind": "inference"
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "items": [
+            {
+              "title": "西湖晨游",
+              "kind": "activity",
+              "place_ids": [
+                "place-99e4d51b2c3a"
+              ],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "午餐休息",
+              "kind": "meal",
+              "place_ids": [],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "游览苏堤",
+              "kind": "activity",
+              "place_ids": [
+                "place-fcad71e2b87f"
+              ],
+              "source": {
+                "kind": "inference"
+              }
+            },
+            {
+              "title": "游览花港观鱼",
+              "kind": "activity",
+              "place_ids": [
+                "place-1ac66b698848"
+              ],
+              "source": {
+                "kind": "inference"
+              }
+            }
+          ]
+        }
+      ],
+      "map_places": [
+        {
+          "id": "place-6238967200f7",
+          "name": "杭州西湖风景名胜区-断桥残雪",
+          "query_name": "断桥残雪",
+          "geo": {
+            "lng": 120.151347,
+            "lat": 30.258151
+          },
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_geocode",
+            "retrieved_at": "2026-10-24T05:01:18.997618+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_8cabbab2a509"
+          }
+        },
+        {
+          "id": "place-99e4d51b2c3a",
+          "name": "西湖",
+          "query_name": "西湖",
+          "geo": {
+            "lng": 120.144302,
+            "lat": 30.246255
+          },
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_geocode",
+            "retrieved_at": "2026-10-24T05:01:17.094414+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_70321912c072"
+          }
+        },
+        {
+          "id": "place-fcad71e2b87f",
+          "name": "苏堤",
+          "query_name": "苏堤",
+          "geo": {
+            "lng": 120.135764,
+            "lat": 30.251448
+          },
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_geocode",
+            "retrieved_at": "2026-10-24T05:01:23.316655+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_c8551c030784"
+          }
+        },
+        {
+          "id": "place-1ac66b698848",
+          "name": "杭州西湖风景名胜区-花港观鱼",
+          "query_name": "花港观鱼",
+          "geo": {
+            "lng": 120.139095,
+            "lat": 30.230233
+          },
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_geocode",
+            "retrieved_at": "2026-10-24T05:01:21.305133+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_3216e14615ac"
+          }
+        },
+        {
+          "id": "place-3a10a38b82ba",
+          "name": "杭州东站",
+          "query_name": "杭州东站",
+          "geo": {
+            "lng": 120.212605,
+            "lat": 30.290846
+          },
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_geocode",
+            "retrieved_at": "2026-10-24T05:01:22.009539+00:00",
+            "confidence": 0.7,
+            "note": null,
+            "evidence_id": "map_9774bf3895d8"
+          }
+        }
+      ],
+      "transport": [
+        {
+          "mode": "walking",
+          "from_name": "西湖",
+          "to_name": "苏堤",
+          "distance_km": 0.86,
+          "duration_min": 12,
+          "day_index": 1,
+          "departure_window": "第2天，游览西湖后",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-24T05:01:28.083293+00:00",
+            "confidence": 0.7,
+            "note": "查询返回 689 秒、861 米",
+            "evidence_id": "map_dcaf98b3ecfe"
+          }
+        },
+        {
+          "mode": "transit",
+          "from_name": "苏堤",
+          "to_name": "杭州西湖风景名胜区-花港观鱼",
+          "distance_km": 3.81,
+          "duration_min": 27,
+          "day_index": 1,
+          "departure_window": "第2天，游览苏堤后",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-24T05:01:27.251269+00:00",
+            "confidence": 0.7,
+            "note": "查询返回 1613 秒、3807 米",
+            "evidence_id": "map_4c2c14ffd72c"
+          }
+        },
+        {
+          "mode": "transit",
+          "from_name": "杭州东站",
+          "to_name": "杭州西湖风景名胜区-断桥残雪",
+          "distance_km": 8.87,
+          "duration_min": 44,
+          "day_index": 0,
+          "departure_window": "第1天，游览杭州东站后",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-24T05:01:27.462810+00:00",
+            "confidence": 0.7,
+            "note": "查询返回 2622 秒、8868 米",
+            "evidence_id": "map_8b5c54aebe7c"
+          }
+        },
+        {
+          "mode": "transit",
+          "from_name": "杭州西湖风景名胜区-花港观鱼",
+          "to_name": "杭州东站",
+          "distance_km": 14.23,
+          "duration_min": 59,
+          "day_index": 1,
+          "departure_window": "第2天，游览杭州西湖风景名胜区-花港观鱼后",
+          "source": {
+            "kind": "tool",
+            "tool": "data__amap_route",
+            "retrieved_at": "2026-10-24T05:01:30.274116+00:00",
+            "confidence": 0.7,
+            "note": "查询返回 3494 秒、14229 米",
+            "evidence_id": "map_cb1bd1054fc7"
+          }
+        }
+      ]
+    }
+  }
+}

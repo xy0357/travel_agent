@@ -1,0 +1,454 @@
+version: 1
+checked_at: '2026-10-15'
+review_days: 30
+rules:
+  - id: gugong
+    name: 故宫博物院
+    aliases: [故宫博物院, 故宫]
+    cities: [北京]
+    source_url: https://www.dpm.org.cn/Visit.html
+    evidence: 除法定节假日外周一闭馆；旺季8:30至17:00、16:00停止入馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '08:30'
+    closing: '17:00'
+    last_entry: '16:00'
+    seasonal: {start: '0401', end: '1031'}
+    reservation: 须通过官方渠道确认预约；临时公告优先。
+  - id: gugong-winter
+    name: 故宫博物院
+    aliases: [故宫博物院, 故宫]
+    cities: [北京]
+    source_url: https://www.dpm.org.cn/Visit.html
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 11月1日至次年3月31日8:30开放、16:30闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '08:30'
+    closing: '16:30'
+    last_entry: '15:30'
+    seasonal: {start: '1101', end: '0331'}
+    reservation: 须核对官方预约与临时公告。
+  - id: yanxi
+    name: 延禧宫
+    aliases: [延禧宫]
+    cities: [北京]
+    source_url: https://www.dpm.org.cn/announce_detail/379516.html
+    evidence: 2026年9月1日至10月31日保护性勘察，11月1日重新开放。
+    valid_from: '2026-09-01'
+    valid_to: '2026-10-31'
+    closed: true
+    reservation: 故宫内区域临时关闭，不代表整个故宫关闭。
+  - id: national-museum
+    name: 中国国家博物馆
+    aliases: [中国国家博物馆, 国家博物馆, 国博]
+    cities: [北京]
+    source_url: https://www.chnmuseum.cn/cg/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 每日9:00至17:00、16:00停止入馆；6月1日至10月31日延至17:30。
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    summer: {start: '0601', end: '1031', closing: '17:30', last_entry: '16:30'}
+    closed_weekdays: [0]
+    holidays_excepted: true
+    reservation: 实名预约，可提前7日内通过官方渠道预约；不代表仍有余票。
+  - id: shanghai-east
+    name: 上海博物馆东馆
+    aliases: [上海博物馆东馆, 上博东馆]
+    cities: [上海]
+    source_url: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 10:00至18:00，17:00停止入场；除国定节假日外周二闭馆。
+    opening: '10:00'
+    closing: '18:00'
+    last_entry: '17:00'
+    closed_weekdays: [1]
+    holidays_excepted: true
+    reservation: 基本陈列散客免预约，互动空间及团队需分别核对专项预约。
+  - id: shanghai-west
+    name: 上海博物馆人民广场馆
+    aliases: [上海博物馆人民广场馆, 上博人民广场馆]
+    cities: [上海]
+    source_url: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 日场9:00至17:00、15:00停止入场；周一闭馆，夜场以公告为准。
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '15:00'
+    closed_weekdays: [0]
+    holidays_excepted: true
+    reservation: 通过官方渠道核对当期预约购票及夜场安排。
+  - id: henan-museum
+    name: 河南博物院
+    aliases: [河南博物院]
+    cities: [郑州]
+    source_url: https://www.chnmus.net/ch/service/index.html
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 周二至周日9:00开馆、20:30闭馆，19:30停止入馆。
+    opening: '09:00'
+    closing: '20:30'
+    last_entry: '19:30'
+    closed_weekdays: [0]
+    holidays_excepted: true
+    reservation: 实名预约免费参观，特别开放安排需核对公告。
+  - id: hunan-museum
+    name: 湖南省博物馆
+    aliases: [湖南省博物馆, 湖南博物院]
+    cities: [长沙]
+    source_url: https://www.hnmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 周二至周日9:00至17:00，16:00停止入馆；周一闭馆，节假日以公告为准。
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    closed_weekdays: [0]
+    holidays_excepted: true
+    reservation: 一般观众提前5天（不含当天）实名预约；优待人群按官方规定。
+  - id: shaanxi-main
+    name: 陕西历史博物馆本馆
+    aliases: [陕西历史博物馆本馆, 陕西历史博物馆]
+    cities: [西安]
+    source_url: https://www.sxhm.com/guide.html
+    evidence: 2026年5月6日至11月14日本馆8:30至19:00，18:00停止检票。
+    seasonal: {start: '0315', end: '1114'}
+    valid_from: '2026-05-06'
+    valid_to: '2026-11-14'
+    opening: '08:30'
+    closing: '19:00'
+    last_entry: '18:00'
+    reservation: 本馆一般观众通过官方微信公众号提前预约；勿将秦汉馆免预约规则套用本馆。
+  - id: shaanxi-main-winter
+    name: 陕西历史博物馆本馆
+    aliases: [陕西历史博物馆本馆, 陕西历史博物馆, 陕历博]
+    cities: [西安]
+    source_url: https://www.sxhm.com/guide.html
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 11月15日至次年3月14日冬季9:00至17:30开放，16:30停止检票；除法定节假日外周一闭馆。
+    seasonal: {start: '1115', end: '0314'}
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:30'
+    last_entry: '16:30'
+    reservation: 本馆一般观众须通过官方微信公众号提前实名预约；临时公告优先。
+  - id: shaanxi-qinhan
+    name: 陕西历史博物馆秦汉馆
+    aliases: [陕西历史博物馆秦汉馆, 秦汉馆]
+    cities: [西安, 咸阳]
+    source_url: https://www.sxhm.com/guide.html
+    evidence: 2026年5月6日至11月14日秦汉馆8:30至18:00，17:00停止入馆。
+    valid_from: '2026-05-06'
+    valid_to: '2026-11-14'
+    opening: '08:30'
+    closing: '18:00'
+    last_entry: '17:00'
+    reservation: 观众可凭本人有效证件原件免预约入馆，临时公告优先。
+  - id: jiuzhai
+    name: 九寨沟景区
+    aliases: [九寨沟景区, 九寨沟, 犀牛海, 五花海]
+    cities: [九寨沟]
+    source_url: https://www.jiuzhai.com/intelligent-service/tickets
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 购检票坚持人证合一，所有游客均须实名预约并携带有效身份证原件。
+    reservation: 须实名预约；此规则未核验当日开放时段、门票价格或余票。
+  - id: suzhou-museum
+    name: 苏州博物馆本馆
+    aliases: [苏州博物馆本馆, 苏州博物馆, 苏博本馆]
+    cities: [苏州]
+    source_url: https://www.szmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00，16:00停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    reservation: 须提前通过官方平台实名预约，临时公告优先。
+  - id: zhuozhengyuan
+    name: 拙政园
+    aliases: [拙政园]
+    cities: [苏州]
+    source_url: https://www.szzzy.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 7:30至17:30开放，17:00停止入园；旺季按分时预约入园。
+    opening: '07:30'
+    closing: '17:30'
+    last_entry: '17:00'
+    reservation: 须提前通过苏州园林官方渠道分时购票预约。
+  - id: nanjing-museum
+    name: 南京博物院
+    aliases: [南京博物院, 南博]
+    cities: [南京]
+    source_url: https://www.njmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00，16:00停止入馆；除法定节假日外周一全天闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    reservation: 须通过官方小程序提前实名预约免费门票。
+  - id: nanjing-memorial
+    name: 侵华日军南京大屠杀遇难同胞纪念馆
+    aliases: [侵华日军南京大屠杀遇难同胞纪念馆, 南京大屠杀遇难同胞纪念馆]
+    cities: [南京]
+    source_url: https://www.19371213.com.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 8:30至17:30开放，16:30停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '08:30'
+    closing: '17:30'
+    last_entry: '16:30'
+    reservation: 须提前通过官方渠道实名预约。
+  - id: hangzhou-museum
+    name: 杭州博物馆
+    aliases: [杭州博物馆, 杭博]
+    cities: [杭州]
+    source_url: https://www.hzmuseum.com/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 周三至周日9:00至16:30开放，16:00停止入馆；除法定节假日外周二闭馆。
+    closed_weekdays: [1]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '16:30'
+    last_entry: '16:00'
+    reservation: 散客免预约（特殊临展与节假日以官方公告为准）。
+  - id: zhejiang-museum
+    name: 浙江省博物馆之江馆
+    aliases: [浙江省博物馆之江馆, 浙江省博物馆, 之江馆]
+    cities: [杭州]
+    source_url: https://www.zhejiangmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00，16:30停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:30'
+    reservation: 须核对官方分时预约与临时闭馆公告。
+  - id: liangzhu-museum
+    name: 良渚博物院
+    aliases: [良渚博物院]
+    cities: [杭州]
+    source_url: https://www.lzmuseum.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00，16:30停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:30'
+    reservation: 须提前通过官方平台实名预约。
+  - id: sanxingdui
+    name: 三星堆博物馆
+    aliases: [三星堆博物馆, 三星堆]
+    cities: [成都, 广汉, 德阳]
+    source_url: https://www.sxd.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 8:30至18:00开放，17:00停止入馆。
+    opening: '08:30'
+    closing: '18:00'
+    last_entry: '17:00'
+    reservation: 旺季票源紧张，须提前通过官方公众号实名购票预约。
+  - id: chengdu-museum
+    name: 成都博物馆
+    aliases: [成都博物馆, 成博]
+    cities: [成都]
+    source_url: https://www.cdmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00开放，16:30停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:30'
+    reservation: 须提前通过官方渠道实名预约，周五周六延馆以公告为准。
+  - id: hubei-museum
+    name: 湖北省博物馆
+    aliases: [湖北省博物馆, 省博]
+    cities: [武汉]
+    source_url: https://www.hbww.org.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00开放，16:00停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    reservation: 须提前实名预约；编钟演出需单独购票确认场次。
+  - id: terracotta-warriors
+    name: 秦始皇帝陵博物院
+    aliases: [秦始皇帝陵博物院, 兵马俑, 秦始皇兵马俑, 秦始皇兵马俑博物馆, 丽山园, 秦始皇帝陵博物院丽山园]
+    cities: [西安]
+    source_url: https://www.bmy.com.cn/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 8:30开始检票、17:00停止入园（含兵马俑与丽山园）。
+    opening: '08:30'
+    closing: '18:30'
+    last_entry: '17:00'
+    reservation: 须提前实名购票，携带身份证原件检票入园。
+  - id: guangdong-museum
+    name: 广东省博物馆
+    aliases: [广东省博物馆, 粤博]
+    cities: [广州]
+    source_url: https://www.gdmuseum.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 9:00至17:00，16:00停止入馆；除法定节假日外周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    reservation: 须通过官方预约通道提前实名预约免费参观。
+  - id: summer-palace
+    name: 颐和园
+    aliases: [颐和园]
+    cities: [北京]
+    source_url: https://www.summerpalace-china.com/
+    rechecked_at: '2026-11-27'
+    recheck_review_days: 60
+    evidence: 淡季6:30开园、19:00闭园（18:00停止入园）；旺季6:00开园、20:00闭园（19:00停止入园）；园中园周一可能闭馆。
+    opening: '06:30'
+    closing: '19:00'
+    last_entry: '18:00'
+    summer: {start: '0401', end: '1031', opening: '06:00', closing: '20:00', last_entry: '19:00'}
+    reservation: 提前通过官方平台购票，园中园开放以当期公告为准。
+  - id: potala-winter
+    name: 布达拉宫
+    aliases: [布达拉宫]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 11月1日至次年4月30日执行冬季开放：9:30开馆、15:20停止入馆、16:30闭馆；除法定节假日外全年周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:30'
+    closing: '16:30'
+    last_entry: '15:20'
+    seasonal: {start: '1101', end: '0430'}
+    reservation: 须提前通过布达拉宫官方预约小程序实名预约，暂定安排仍须复核放票状态。
+  - id: potala-summer
+    name: 布达拉宫
+    aliases: [布达拉宫]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 5月1日至10月31日9:00开馆、15:40停止入馆、16:30闭馆；除法定节假日外全年周一闭馆。
+    closed_weekdays: [0]
+    holidays_excepted: true
+    opening: '09:00'
+    closing: '16:30'
+    last_entry: '15:40'
+    seasonal: {start: '0501', end: '1031'}
+    reservation: 须提前通过布达拉宫官方预约小程序实名预约，临时公告优先。
+  - id: norbulingka
+    name: 罗布林卡
+    aliases: [罗布林卡]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 冬季一般9:30开放、17:00停止入园、18:00闭园清场（冬游西藏及季节时段以景区当日公告为准）。
+    opening: '09:30'
+    closing: '18:00'
+    last_entry: '17:00'
+    summer: {start: '0501', end: '1014', closing: '18:30', last_entry: '17:30'}
+    reservation: 冬季门票预约/登记政策以官方小程序及景区现场公告为准。
+  - id: jokhang-temple
+    name: 大昭寺
+    aliases: [大昭寺]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 冬季参考09:00开放、17:30停止入内、18:00闭馆（法会或安保活动期间可能调整）。
+    opening: '09:00'
+    closing: '18:00'
+    last_entry: '17:30'
+    reservation: 须通过大昭寺官方小程序实名预约并遵守殿内礼仪规定。
+  - id: drepung-monastery
+    name: 哲蚌寺
+    aliases: [哲蚌寺]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 09:00开放，15:30后殿宇陆续关闭、17:00闭园，建议安排上午至午后较早时段。
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '15:30'
+    reservation: 现场购票/登记入寺，重大宗教节日开放时段以寺院公告为准。
+  - id: sera-monastery
+    name: 色拉寺
+    aliases: [色拉寺]
+    cities: [拉萨]
+    source_url: https://www.lasa.gov.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 09:00至17:00开放（16:00停止售票入场）；辩经通常在15:00至17:00（周日除外）。
+    opening: '09:00'
+    closing: '17:00'
+    last_entry: '16:00'
+    reservation: 需现场购票或按景区规定预约入寺，辩经场次以寺院当日公告为准。
+  - id: wuhou-shrine
+    name: 成都武侯祠博物馆
+    aliases: [成都武侯祠博物馆, 成都武侯祠, 武侯祠]
+    cities: [成都]
+    source_url: https://www.wuhouci.net.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 常规8:30至18:30开放，17:30停止售票入馆，全年正常开放。
+    opening: '08:30'
+    closing: '18:30'
+    last_entry: '17:30'
+    reservation: 须提前通过官方公众号实名预约购票。
+  - id: panda-base-winter
+    name: 成都大熊猫繁育研究基地
+    aliases: [成都大熊猫繁育研究基地, 大熊猫繁育研究基地, 熊猫基地]
+    cities: [成都]
+    source_url: https://www.panda.org.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 11月至次年2月冬季时段一般08:00开园、16:30停止入园、17:30闭园。
+    opening: '08:00'
+    closing: '17:30'
+    last_entry: '16:30'
+    seasonal: {start: '1101', end: '0229'}
+    reservation: 须提前通过官方公众号实名分时预约入园。
+  - id: panda-base-summer
+    name: 成都大熊猫繁育研究基地
+    aliases: [成都大熊猫繁育研究基地, 大熊猫繁育研究基地, 熊猫基地]
+    cities: [成都]
+    source_url: https://www.panda.org.cn/
+    checked_at: '2026-11-27'
+    review_days: 60
+    evidence: 3月至10月旺季时段一般07:30开园、17:00停止入园、18:00闭园。
+    opening: '07:30'
+    closing: '18:00'
+    last_entry: '17:00'
+    seasonal: {start: '0301', end: '1031'}
+    reservation: 须提前通过官方公众号实名分时预约入园。

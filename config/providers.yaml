@@ -1,0 +1,15 @@
+# Candidates only. Availability and provider ownership require a live probe.
+version: 1
+providers:
+  - id: openai-gpt
+    label: OpenAI GPT-4o
+    base_url: ${OPENAI_BASE_URL}
+    key_env: OPENAI_API_KEY
+    model: gpt-4o
+    tier: primary
+  - id: deepseek-chat
+    label: DeepSeek Chat
+    base_url: ${DEEPSEEK_BASE_URL}
+    key_env: DEEPSEEK_API_KEY
+    model: deepseek-chat
+    tier: secondary

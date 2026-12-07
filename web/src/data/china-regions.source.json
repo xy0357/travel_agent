@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/modood/Administrative-divisions-of-China",
+  "commit": "c49d495b40ac73eb1a66f6eeae5f8fd10696f035",
+  "retrieved": "2026-10-11",
+  "snapshot": "Mainland 2023-06-30; HK/MO/TW supplementary dataset from the pinned repository",
+  "license": "WTFPL Version 2",
+  "source_files": [
+    "dist/pca-code.json",
+    "dist/HK-MO-TW.json"
+  ],
+  "source_sha256": {
+    "pca-code.json": "83b7536f853ad16beb4d37b92890a3fd7bb9d33d4f37e7c8885fb948749a9bc4",
+    "HK-MO-TW.json": "1abbfd101580f045a7cb4a4f2333ebf53036c30527121515a84773d62f3bdc9e"
+  },
+  "transform": "Keep provinces and cities/prefectures; municipalities map to their own city; flatten directly administered county-level places; Hong Kong/Macao map to one city each. Supplementary city IDs are local UI identifiers, not official administrative codes.",
+  "region_count": 34,
+  "city_count": 391,
+  "freshness": "Static selectable-place snapshot; not a claim of latest administrative boundaries."
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_version": "travel_v1",
+  "mode": "offline",
+  "metrics": {
+    "task_success_rate": 1.0,
+    "avg_steps": 1.9583,
+    "avg_tool_calls": 2.8333,
+    "hallucination_rate": 0.0,
+    "avg_tokens_per_success": 203.6667,
+    "avg_cost_cny_per_success": 0.0,
+    "by_category": {
+      "adversarial": {"count": 10, "task_success_rate": 1.0, "avg_steps": 1.0, "avg_tool_calls": 0.0, "hallucination_rate": 0.0},
+      "constraint_heavy": {"count": 15, "task_success_rate": 1.0, "avg_steps": 2.0, "avg_tool_calls": 4.0, "hallucination_rate": 0.0},
+      "cost_sensitive": {"count": 10, "task_success_rate": 1.0, "avg_steps": 2.0, "avg_tool_calls": 3.0, "hallucination_rate": 0.0},
+      "fault_injection": {"count": 15, "task_success_rate": 1.0, "avg_steps": 2.0, "avg_tool_calls": 3.0, "hallucination_rate": 0.0},
+      "missing_slot": {"count": 10, "task_success_rate": 1.0, "avg_steps": 1.0, "avg_tool_calls": 0.0, "hallucination_rate": 0.0},
+      "multi_step": {"count": 15, "task_success_rate": 1.0, "avg_steps": 4.0, "avg_tool_calls": 5.0, "hallucination_rate": 0.0},
+      "multi_tool": {"count": 20, "task_success_rate": 1.0, "avg_steps": 2.0, "avg_tool_calls": 5.0, "hallucination_rate": 0.0},
+      "simple": {"count": 15, "task_success_rate": 1.0, "avg_steps": 1.0, "avg_tool_calls": 0.0, "hallucination_rate": 0.0},
+      "trap_value": {"count": 10, "task_success_rate": 1.0, "avg_steps": 2.0, "avg_tool_calls": 3.0, "hallucination_rate": 0.0}
+    }
+  },
+  "thresholds": {
+    "hallucination_rate_max": 0.0
+  }
+}

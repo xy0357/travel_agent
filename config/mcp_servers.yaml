@@ -1,0 +1,136 @@
+version: 1
+defaults:
+  call_timeout_s: 30
+  tool_ttl_s: 300
+  # 先允许 tools/list 发现真实工具名，确认后再收紧白名单。
+  enabled_tools: null
+
+servers:
+  - alias: rollinggo
+    label: RollingGo 酒店查询
+    transport: http
+    url: https://mcp.rollinggo.cn/mcp
+    required_env: [ROLLINGGO_API_KEY]
+    headers:
+      Authorization: Bearer ${ROLLINGGO_API_KEY}
+    capability: [hotel_quote, search]
+    enabled_tools:
+      - searchHotels
+      - getHotelDetail
+      - getHotelSearchTags
+    preferred_tools: [searchHotels, getHotelDetail, getHotelSearchTags]
+    # 官方已核实的查询工具；上游默认注解错误地声明 destructiveHint。
+    read_only_tools: [searchHotels, getHotelDetail, getHotelSearchTags]
+    max_tools: 3
+    call_timeout_s: 25
+
+  - alias: open_meteo
+    label: Open-Meteo 天气
+    transport: stdio
+    command: npx
+    args: ["-y", "-p", "open-meteo-mcp-server@2.5.3", "open-meteo-mcp-server"]
+    capability: [weather, geo, air_quality]
+    enabled_tools: null
+    preferred_tools:
+      - weather_forecast
+      - geocoding
+      - air_quality
+      - elevation
+      - marine_weather
+      - weather_archive
+      - dwd_icon_forecast
+      - ecmwf_forecast
+      - gfs_forecast
+      - jma_forecast
+    max_tools: 10
+    # 上游HTTP在30秒返回超时；总额外留15秒供同源恢复及直连HTTP回退，共享此总预算。
+    call_timeout_s: 45
+
+  - alias: osm
+    label: OpenStreetMap 地图
+    # 默认只开放本地计算/链接；公共端点缺少跨进程配额控制。
+    # 仅在单实例受控沙箱确认上游条件后，才可显式设为 true 并扩展白名单。
+    public_osm_access: false
+    transport: stdio
+    # 地图计算与查询工具使用直连，避免继承桌面代理。
+    command: node
+    args: [".mcp/osm/node_modules/osm-mcp-server/index.js"]
+    env:
+      NODE_USE_ENV_PROXY: "0"
+    capability: [geo, route, poi, map]
+    enabled_tools:
+      - distanceWithHaversine
+      - get_map_link
+      - about
+    preferred_tools:
+      - geocode
+      - route_details
+      - routeDistance
+      - reverse_geocode
+      - search_places
+      - find_nearby_places
+      - distance_matrix
+      - optimize_trip
+      - place_details
+      - distanceWithHaversine
+      - get_map_link
+      - about
+    max_tools: 12
+    call_timeout_s: 45
+
+  - alias: rail
+    label: 12306 铁路
+    transport: stdio
+    # 启动时不再走 npx：并发的 npx 会互相抢 npm 缓存锁，导致铁路服务随机起不来。
+    # 依赖由 `npm install --prefix .mcp/rail 12306-mcp@0.3.10` 固定安装，随仓库忽略。
+    command: node
+    args: [".mcp/rail/node_modules/12306-mcp/build/index.js"]
+    env:
+      NODE_USE_ENV_PROXY: "0"
+    capability: [rail, transport]
+    enabled_tools: null
+    preferred_tools: [get-tickets, get-station-code-by-names, get-stations-code-in-city]
+    max_tools: 8
+    call_timeout_s: 30
+
+  - alias: rednote
+    label: 小红书 RedNote
+    transport: stdio
+    command: npx
+    args: ["--prefer-offline", "-y", "rednote-mcp@0.2.3", "--stdio"]
+    env:
+      # rednote-mcp 将日志写到 %APPDATA%；重定向到仓库可写且不提交的 artifacts。
+      APPDATA: artifacts/rednote-appdata
+      # 与人工登录共用完整会话；该目录由 artifacts/ 规则排除出版本控制。
+      REDNOTE_PROFILE_DIR: artifacts/rednote-browser
+      # 自动资料检索使用后台 Edge；人工登录脚本保留可见窗口。
+      REDNOTE_HEADLESS: "0"
+      # 小红书走直连：继承桌面代理会让 playwright 连不上 xiaohongshu.com，
+      # 表现为 server 启动即失败、工具全部未注册。与 osm/rail 保持一致。
+      NODE_USE_ENV_PROXY: "0"
+      # 页面只需 DOM 就绪；避免默认等待小红书全部资源 load 阻塞导航。
+      NODE_OPTIONS: --require=./scripts/rednote/rednote_page_load.cjs
+    capability: [social, research, poi]
+    # 当前只开放已确认的只读搜索工具；不开放写入类能力。
+    enabled_tools:
+      - search_notes
+      - get_note_content
+    max_tools: 8
+    call_timeout_s: 240
+
+tool_groups:
+  transport:
+    capabilities: [geo, route, rail]
+    max_tools: 10
+  weather:
+    capabilities: [weather, air_quality, geo]
+    max_tools: 8
+  attraction:
+    capabilities: [poi, search, geo, map, social, research]
+    max_tools: 12
+  research:
+    capabilities: [social, research, poi, weather, geo]
+    max_tools: 16
+  full:
+    capabilities: ["*"]
+    max_tools: 40

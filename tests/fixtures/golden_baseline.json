@@ -1,0 +1,122 @@
+{
+ "acceptance-019-target-trio-20261025-v55/runs/9813a86cb246.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 1
+ },
+ "acceptance-019-target-trio-20261025-v67/runs/2ceec16800d9.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 2
+ },
+ "acceptance-019-target-trio-20261025-v68/runs/555090392585.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-trio-v58-usercheck-01/runs/059f8ab2b204.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 1
+ },
+ "acceptance-019-target-trio-v62-usercheck-01/runs/b2ba8ca8af2c.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 1
+ },
+ "acceptance-019-shanghai-local-20261024-v26/runs/b805910ecb1f.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-shanghai-local-20261024-v27/runs/bda23d1fa41a.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-step4-20261023-v2/source/runs/0360dae61927.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-step4-20261023/source/runs/0360dae61927.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-suzhou-rail-fix-20261024-v28/model-suzhou-no-rednote-v5/runs/c8797e48a3f4.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-hangzhou-20261024-v1/runs/d3def8747f65.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-shanghai-20261024-v1/runs/599f76f33bcd.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 1
+ },
+ "acceptance-019-target-shanghai-20261024-v3/runs/a96d5a606036.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 3
+ },
+ "acceptance-019-target-shanghai-20261024-v4/runs/4332b1ddbbb2.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-shanghai-20261024-v5/runs/3ac2eb2935c0.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-shanghai-20261024-v7/runs/5bd3fc0aa602.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-shanghai-20261024-v8/runs/0ad33efb6e74.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-shanghai-20261024-v9/runs/d664c67efe00.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-suzhou-20261024-v1/runs/e38a9ab6d402.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 0
+ },
+ "acceptance-019-target-trio-20261024-v10/runs/317e8bd4a344.messages.json": {
+  "overlap": 0,
+  "budget": 0,
+  "duration": 0,
+  "dangling_place": 2
+ }
+}

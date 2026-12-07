@@ -1,0 +1,48 @@
+x-runtime-env: &runtime-env
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  AGENT_ALLOW_DOCKER_HOST_INTERNAL: ${AGENT_ALLOW_DOCKER_HOST_INTERNAL:-1}
+
+x-runtime: &runtime
+  image: travel-agent
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    <<: *runtime-env
+  # Linux hosts: pre-create ./data, ./runs, ./artifacts owned by UID/GID 1000 (appuser).
+  volumes:
+    - ./data:/app/data
+    - ./runs:/app/runs
+    - ./artifacts:/app/artifacts
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  restart: unless-stopped
+
+services:
+  travel-agent:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      <<: *runtime-env
+      AGENT_RUN_DB_PATH: ${AGENT_RUN_DB_PATH:-}
+  travel-agent-queued:
+    <<: *runtime
+    profiles: [queue]
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      <<: *runtime-env
+      AGENT_RUN_DB_PATH: /app/data/travel_agent.sqlite3
+  travel-agent-worker:
+    <<: *runtime
+    profiles: [queue]
+    command: ["python", "-m", "agent.runtime.worker"]
+    environment:
+      <<: *runtime-env
+      AGENT_RUN_DB_PATH: /app/data/travel_agent.sqlite3
+    healthcheck:
+      disable: true
