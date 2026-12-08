@@ -65,6 +65,16 @@ if ($LASTEXITCODE -ne 0) { throw "PyInstaller 打包失败。" }
 $bundleDir = Join-Path $root "dist/TravelAgent"
 $internalDir = Join-Path $bundleDir "_internal"
 
+$exeConfigSrc = Join-Path $root "desktop/TravelAgent.exe.config"
+if (-not (Test-Path -LiteralPath $exeConfigSrc)) {
+  throw "缺少 desktop/TravelAgent.exe.config；无法启用受下载标记程序集加载配置。"
+}
+$exeConfigDst = Join-Path $bundleDir "TravelAgent.exe.config"
+Copy-Item -LiteralPath $exeConfigSrc -Destination $exeConfigDst -Force
+if (-not (Test-Path -LiteralPath $exeConfigDst)) {
+  throw "复制 TravelAgent.exe.config 失败：$exeConfigDst"
+}
+
 $mcpEntrypoints = @{
   rail  = "node_modules/12306-mcp/build/index.js"
   osm   = "node_modules/osm-mcp-server/index.js"

@@ -14,6 +14,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
@@ -24,6 +25,65 @@ log = logging.getLogger(__name__)
 _SINGLE_INSTANCE_MUTEX = "Local\\TravelAgentDesktopInstance"
 _ERROR_ALREADY_EXISTS = 183
 _DEFAULT_DESKTOP_PORT = 18472
+_WINDOWS_USER_HOME_RE = re.compile(r"[A-Za-z]:[/\\]Users[/\\][^\\/\s:;,\"')]+", re.IGNORECASE)
+
+
+def _safe_app_root() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[1]
+
+
+def _sanitize_log_text(
+    text: str,
+    *,
+    data_root_dir: Path | None = None,
+    app_root_dir: Path | None = None,
+) -> str:
+    """Strip local filesystem roots and Windows user profile directories from desktop logs."""
+    result = text
+    replacements: list[tuple[str, str]] = []
+    for label, path_obj in (("<DATA_ROOT>", data_root_dir), ("<APP_ROOT>", app_root_dir)):
+        if path_obj is None:
+            continue
+        candidates = [str(path_obj)]
+        try:
+            candidates.append(str(path_obj.resolve()))
+        except OSError:
+            pass
+        for raw in sorted(set(candidates), key=len, reverse=True):
+            if raw:
+                replacements.append((raw, label))
+    try:
+        home_raw = str(Path.home())
+        if home_raw:
+            replacements.append((home_raw, "<USER_HOME>"))
+    except (OSError, RuntimeError):
+        pass
+    for raw, token in sorted(replacements, key=lambda item: len(item[0]), reverse=True):
+        result = re.sub(re.escape(raw), token, result, flags=re.IGNORECASE if sys.platform == "win32" else 0)
+    return _WINDOWS_USER_HOME_RE.sub("<USER_HOME>", result)
+
+
+class _SanitizingFormatter(logging.Formatter):
+    def __init__(
+        self,
+        fmt: str,
+        *,
+        data_root_dir: Path | None = None,
+        app_root_dir: Path | None = None,
+    ) -> None:
+        super().__init__(fmt)
+        self._data_root_dir = data_root_dir
+        self._app_root_dir = app_root_dir
+
+    def format(self, record: logging.LogRecord) -> str:
+        rendered = super().format(record)
+        return _sanitize_log_text(
+            rendered,
+            data_root_dir=self._data_root_dir,
+            app_root_dir=self._app_root_dir,
+        )
 
 
 def _bind_port(preferred: int = 0) -> tuple[socket.socket, int]:
@@ -75,14 +135,20 @@ def _prepend_bundled_node() -> None:
     os.environ["PATH"] = os.pathsep.join(parts)
 
 
-def _setup_logging(log_file: Path) -> None:
+def _setup_logging(log_file: Path, *, data_root_dir: Path | None = None) -> None:
     log_file.parent.mkdir(parents=True, exist_ok=True)
+    formatter = _SanitizingFormatter(
+        "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        data_root_dir=data_root_dir,
+        app_root_dir=_safe_app_root(),
+    )
     handlers: list[logging.Handler] = [logging.FileHandler(log_file, encoding="utf-8")]
     if sys.stderr is not None:
         handlers.append(logging.StreamHandler(sys.stderr))
+    for handler in handlers:
+        handler.setFormatter(formatter)
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
         handlers=handlers,
         force=True,
     )
@@ -363,14 +429,34 @@ def _find_app_browser() -> str | None:
     return None
 
 
-def _app_browser_args(browser_bin: str, base_url: str, data_root_dir: Path) -> list[str]:
-    profile_dir = data_root_dir / "data" / "browser-shell"
-    profile_dir.mkdir(parents=True, exist_ok=True)
+def _create_ephemeral_browser_profile() -> Path:
+    return Path(tempfile.mkdtemp(prefix="travel-agent-browser-shell-"))
+
+
+def _app_browser_args(
+    browser_bin: str,
+    base_url: str,
+    data_root_dir: Path | None = None,
+    *,
+    profile_dir: Path | None = None,
+) -> list[str]:
+    del data_root_dir  # Never persist browser fallback profiles inside the portable data/ directory.
+    target_profile = profile_dir if profile_dir is not None else _create_ephemeral_browser_profile()
+    target_profile.mkdir(parents=True, exist_ok=True)
+    exe_name = Path(browser_bin).name.lower()
+    privacy_flag = "--inprivate" if "edge" in exe_name else "--incognito"
     return [
         browser_bin,
         f"--app={base_url}",
-        f"--user-data-dir={profile_dir}",
+        f"--user-data-dir={target_profile}",
+        privacy_flag,
+        "--bwsi",
+        "--disable-sync",
         "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-features=msImplicitSignIn,msSignInOnFirstRun,msEdgeAccountConsistency",
     ]
 
 
@@ -414,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
         os.environ["TRAVEL_AGENT_DATA_ROOT"] = str(writable)
     for folder in ("data", "runs", "artifacts"):
         (writable / folder).mkdir(parents=True, exist_ok=True)
-    _setup_logging(writable / "data" / "desktop.log")
+    _setup_logging(writable / "data" / "desktop.log", data_root_dir=writable)
 
     mutex_handle: int | None = None
     url_file_written: Path | None = None
@@ -449,6 +535,7 @@ def main(argv: list[str] | None = None) -> int:
     server_thread: threading.Thread | None = None
     stop_event = threading.Event()
     browser_proc: list[subprocess.Popen[bytes] | None] = [None]
+    ephemeral_profile_dir: list[Path | None] = [None]
     active_webview: list[object | None] = [None]
     previous_handlers: dict[int, object] = {}
 
@@ -538,7 +625,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 active_webview[0] = webview
                 try:
-                    webview.start(gui="edgechromium")
+                    webview.start(gui="edgechromium", private_mode=True)
                 finally:
                     active_webview[0] = None
                 return 0
@@ -547,8 +634,10 @@ def main(argv: list[str] | None = None) -> int:
 
         browser_bin = _find_app_browser()
         if browser_bin:
+            profile_dir = _create_ephemeral_browser_profile()
+            ephemeral_profile_dir[0] = profile_dir
             launched_at = time.monotonic()
-            proc = subprocess.Popen(_app_browser_args(browser_bin, base_url, writable))
+            proc = subprocess.Popen(_app_browser_args(browser_bin, base_url, writable, profile_dir=profile_dir))
             browser_proc[0] = proc
             while proc.poll() is None and not stop_event.is_set():
                 try:
@@ -601,6 +690,8 @@ def main(argv: list[str] | None = None) -> int:
                     pass
             except OSError:
                 pass
+        if ephemeral_profile_dir[0] is not None:
+            shutil.rmtree(ephemeral_profile_dir[0], ignore_errors=True)
         if server is not None:
             server.should_exit = True
         if server_thread is not None:

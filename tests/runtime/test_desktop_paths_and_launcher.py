@@ -121,14 +121,55 @@ def test_bind_port_binds_listening_loopback_socket():
 
 def test_app_browser_args_isolates_user_data_dir(tmp_path):
     args = launcher._app_browser_args("msedge.exe", "http://127.0.0.1:43210", tmp_path)
-    expected_profile = tmp_path / "data" / "browser-shell"
-    assert args == [
-        "msedge.exe",
-        "--app=http://127.0.0.1:43210",
-        f"--user-data-dir={expected_profile}",
-        "--no-first-run",
-    ]
-    assert expected_profile.is_dir()
+    profile_arg = next((item for item in args if item.startswith("--user-data-dir=")), "")
+    profile_path = Path(profile_arg.split("=", 1)[1])
+    try:
+        assert not str(profile_path).startswith(str(tmp_path / "data" / "browser-shell"))
+        assert profile_path.is_dir()
+        assert args[0] == "msedge.exe"
+        assert "--app=http://127.0.0.1:43210" in args
+        assert "--inprivate" in args
+        assert "--bwsi" in args
+        assert "--disable-sync" in args
+        assert "--disable-extensions" in args
+        assert any("msImplicitSignIn" in item for item in args)
+    finally:
+        import shutil
+
+        shutil.rmtree(profile_path, ignore_errors=True)
+
+    explicit = tmp_path / "explicit-profile"
+    chrome_args = launcher._app_browser_args("chrome.exe", "http://127.0.0.1:43210", profile_dir=explicit)
+    assert "--incognito" in chrome_args
+    assert "--bwsi" in chrome_args
+    assert f"--user-data-dir={explicit}" in chrome_args
+
+
+def test_desktop_log_sanitizer_redacts_windows_user_paths(tmp_path):
+    data_dir = tmp_path / "portable-bundle"
+    sample = r"Failed to resolve Python.Runtime.Loader.Initialize from C:\Users\alice\Desktop\TravelAgent\_internal\pythonnet\runtime\Python.Runtime.dll"
+    sanitized = launcher._sanitize_log_text(sample, data_root_dir=data_dir)
+    assert "alice" not in sanitized
+    assert "<USER_HOME>" in sanitized
+
+    sanitized_root = launcher._sanitize_log_text(f"err in {data_dir / '_internal' / 'x.dll'}", data_root_dir=data_dir)
+    assert str(data_dir) not in sanitized_root
+    assert "<DATA_ROOT>" in sanitized_root
+
+    log_file = tmp_path / "data" / "desktop.log"
+    formatter = launcher._SanitizingFormatter("%(message)s", data_root_dir=data_dir)
+    record = logging.LogRecord("test", logging.INFO, __file__, 1, sample, (), None)
+    assert "alice" not in formatter.format(record)
+    assert "<USER_HOME>" in formatter.format(record)
+    assert not (tmp_path / "data" / "browser-shell").exists()
+    assert not log_file.exists()
+
+
+def test_desktop_exe_config_bundled_for_motw_assemblies():
+    cfg_text = Path("desktop/TravelAgent.exe.config").read_text(encoding="utf-8")
+    assert '<loadFromRemoteSources enabled="true"' in cfg_text
+    ps_text = Path("scripts/build_desktop.ps1").read_text(encoding="utf-8")
+    assert "TravelAgent.exe.config" in ps_text
 
 
 def test_wait_for_health_exits_immediately_when_server_thread_dies():
