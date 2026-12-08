@@ -45,10 +45,10 @@ async (page) => {
   const currentPhoto = album.locator(".catalog-cover-main img");
   const backPhoto = album.locator(".catalog-cover-back img");
   const next = album.getByRole("button", { name: "下一张照片" });
-  check(await currentPhoto.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc.endsWith("-1280.jpg")), "Desktop uses a decoded high-resolution cover");
+  check(await currentPhoto.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc.endsWith("-1280.webp")), "Desktop uses a decoded high-resolution cover");
   check(await backPhoto.evaluate(img => img.complete && img.naturalWidth > 0), "The exposed backing is a real loaded photo");
   const nextSource = await backPhoto.getAttribute("src");
-  const expectedNextSrc = nextSource.replace("-640.jpg", "-1280.jpg");
+  const expectedNextSrc = nextSource.replace("-640.webp", "-1280.webp");
   await next.click();
   await page.waitForFunction((expected) => document.querySelector(".catalog-cover-main img")?.getAttribute("src") === expected, expectedNextSrc);
   check(await currentPhoto.getAttribute("src") === expectedNextSrc, "Next reveals the backing photo at full size");
@@ -161,7 +161,7 @@ async (page) => {
   await page.getByRole("tab", { name: "准备", exact: true }).click();
   await page.getByRole("button", { name: "加入基础清单" }).click();
   await page.screenshot({ path: `${outDir}/catalog-preparation-desktop.png` });
-  await page.route("**/*.jpg", route => route.abort("failed"));
+  await page.route("**/*.webp", route => route.abort("failed"));
   await page.goto("http://127.0.0.1:5173", { waitUntil: "domcontentloaded" });
   await page.locator(".catalog-photo-fallback").first().waitFor();
   check(await page.locator(".catalog-photo-fallback").count() >= 1, "Failed homepage photography has a visible fallback");

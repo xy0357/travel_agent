@@ -78,7 +78,20 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=["pytest", "respx", "ruff", "PyInstaller"],
+    excludes=[
+        "pytest",
+        "pytest_asyncio",
+        "pygments",
+        "respx",
+        "ruff",
+        "PyInstaller",
+        "tkinter",
+        "_tkinter",
+        "idlelib",
+        "pydoc_data",
+        "ensurepip",
+        "venv",
+    ],
     noarchive=False,
 )
 

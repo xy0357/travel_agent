@@ -1,5 +1,6 @@
 ﻿param(
   [switch]$BundleNode,
+  [switch]$BundleNpm,
   [switch]$Portable,
   [switch]$SkipFrontendBuild
 )
@@ -105,6 +106,15 @@ foreach ($mcpName in @("rail", "osm", "flyai")) {
   }
 }
 
+$nodeForBundle = Get-Command "node" -ErrorAction SilentlyContinue
+if (-not $nodeForBundle) { throw "未找到 node，无法压缩裁剪桌面 MCP 依赖。" }
+$rolldownPath = Join-Path $root "web/node_modules/rolldown/dist/index.mjs"
+if (-not (Test-Path -LiteralPath $rolldownPath)) {
+  throw "缺少 web/node_modules/rolldown；请先运行 npm --prefix web ci。"
+}
+& $nodeForBundle.Source (Join-Path $root "scripts/bundle_desktop_mcp.mjs") $internalDir
+if ($LASTEXITCODE -ne 0) { throw "桌面 MCP 单文件打包失败（退出码 $LASTEXITCODE）。" }
+
 if ($BundleNode) {
   $nodeCmd = Get-Command "node" -ErrorAction SilentlyContinue
   if (-not $nodeCmd) { throw "指定了 -BundleNode，但未在本机 PATH 找到 node.exe。" }
@@ -133,22 +143,24 @@ if ($BundleNode) {
   New-Item -ItemType Directory -Force -Path $nodeOut | Out-Null
   Copy-Item -LiteralPath $realNodeExe -Destination (Join-Path $nodeOut "node.exe") -Force
 
-  # Bundle npm/npx shims and npm core package alongside node.exe so npx-based MCP servers work when PATH is prepended.
-  $nodeDir = Split-Path -Parent $realNodeExe
-  foreach ($shim in @("npm", "npm.cmd", "npm.ps1", "npx", "npx.cmd", "npx.ps1")) {
-    $shimPath = Join-Path $nodeDir $shim
-    if (Test-Path -LiteralPath $shimPath) {
-      Copy-Item -LiteralPath $shimPath -Destination (Join-Path $nodeOut $shim) -Force
+  # Bundle npm/npx shims only when explicitly requested via -BundleNpm (saves ~11.5 MB by default).
+  if ($BundleNpm) {
+    $nodeDir = Split-Path -Parent $realNodeExe
+    foreach ($shim in @("npm", "npm.cmd", "npm.ps1", "npx", "npx.cmd", "npx.ps1")) {
+      $shimPath = Join-Path $nodeDir $shim
+      if (Test-Path -LiteralPath $shimPath) {
+        Copy-Item -LiteralPath $shimPath -Destination (Join-Path $nodeOut $shim) -Force
+      }
     }
-  }
-  $bundledNpmDir = Join-Path $nodeDir "node_modules/npm"
-  if (Test-Path -LiteralPath $bundledNpmDir) {
-    $dstNpmDir = Join-Path $nodeOut "node_modules/npm"
-    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dstNpmDir) | Out-Null
-    Copy-Item -LiteralPath $bundledNpmDir -Destination $dstNpmDir -Recurse -Force
-  }
-  if ((Test-Path -LiteralPath (Join-Path $nodeOut "npx.cmd")) -and -not (Test-Path -LiteralPath (Join-Path $nodeOut "node_modules/npm/bin/npx-cli.js"))) {
-    throw "指定了 -BundleNode 并复制了 npx.cmd，但未找到配套 node_modules/npm/bin/npx-cli.js（Node 安装目录：$nodeDir）。"
+    $bundledNpmDir = Join-Path $nodeDir "node_modules/npm"
+    if (Test-Path -LiteralPath $bundledNpmDir) {
+      $dstNpmDir = Join-Path $nodeOut "node_modules/npm"
+      New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dstNpmDir) | Out-Null
+      Copy-Item -LiteralPath $bundledNpmDir -Destination $dstNpmDir -Recurse -Force
+    }
+    if ((Test-Path -LiteralPath (Join-Path $nodeOut "npx.cmd")) -and -not (Test-Path -LiteralPath (Join-Path $nodeOut "node_modules/npm/bin/npx-cli.js"))) {
+      throw "指定了 -BundleNpm 并复制了 npx.cmd，但未找到配套 node_modules/npm/bin/npx-cli.js（Node 安装目录：$nodeDir）。"
+    }
   }
 }
 

@@ -52,7 +52,7 @@ export function rememberScenery(photos: readonly SceneryPhoto[]): void {
   }
 }
 
-export const sceneryImage = (photo: SceneryPhoto, width: 640 | 1280 = 640) => `/images/destinations/${photo.id}-${photo.wide ? width : 640}.jpg`;
+export const sceneryImage = (photo: SceneryPhoto, width: 640 | 1280 = 640) => `/images/destinations/${photo.id}-${photo.wide ? width : 640}.webp`;
 export const sceneryCredit = (photo: SceneryPhoto) => `/images/destinations/credits.html#${photo.id}`;
 export const findDestinationScenery = (destination: string) => sceneryPhotos.find((photo) => destination.includes(photo.city));
 export const sceneryPrompt = (photo: SceneryPhoto) => `想去${photo.city}玩${photo.days}天，想看看${photo.label.split(" · ")[1]}，喜欢${photo.detail.split(" · ").join("和")}。请帮我规划每天的安排与交通，按实际同行人数分项估算费用；人数和日期还没确定，请标明需要补充的信息。开放时间、路线和票价请用真实来源核验。`;

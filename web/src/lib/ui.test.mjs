@@ -489,10 +489,10 @@ test("every destination has two distinct local photos with matching credits and 
       assert.ok(credits.includes(`id="${photo.id}"`));
       for (const field of ["image320", "image640"]) {
         assert.equal(photo[field], credit[field]);
-        assert.match(photo[field], /^\/images\/(recommendations|destinations)\/[a-z0-9-]+-(320|640)\.jpg$/);
+        assert.match(photo[field], /^\/images\/(recommendations|destinations)\/[a-z0-9-]+-(320|640)\.webp$/);
         const bytes = readFileSync(new URL(`../../public${photo[field]}`, import.meta.url));
-        assert.equal(bytes.readUInt16BE(0), 0xffd8);
-        assert.equal(bytes.readUInt16BE(bytes.length - 2), 0xffd9);
+        assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF");
+        assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP");
         assert.ok(bytes.includes(Buffer.from(credit.source)), `Missing embedded source: ${photo[field]}`);
       }
     }
